@@ -1,0 +1,2096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vagamon Trip Studio | Dec 24–25, 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f2f5f2;
+      --surface: #ffffff;
+      --surface-soft: #ecf2ec;
+      --surface-alt: #f7faf7;
+      --forest: #0f3829;
+      --forest-mid: #1c5942;
+      --sage: #3b785c;
+      --must: #b91c1c;
+      --must-soft: #fef2f2;
+      --must-border: #f5b8b8;
+      --amber: #c07f1e;
+      --amber-soft: #fef4e0;
+      --amber-text: #7a4c06;
+      --jeep: #b5471c;
+      --jeep-soft: #fdf0ea;
+      --car: #185c78;
+      --car-soft: #e7f3f8;
+      --food: #8c2d52;
+      --food-soft: #fbecf2;
+      --shop: #6d3b96;
+      --shop-soft: #f4eef9;
+      --stay: #3d3478;
+      --stay-soft: #efedf9;
+      --ok: #156634;
+      --ok-soft: #e7f6ec;
+      --text: #16221c;
+      --muted: #53655c;
+      --border: #d4dfd7;
+      --shadow: 0 8px 24px rgba(15, 56, 41, 0.08);
+      --radius: 16px;
+      --bottom-nav-h: 64px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.48;
+      padding-bottom: calc(var(--bottom-nav-h) + 32px);
+      font-size: 14.5px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0a261c 0%, #164b38 56%, #286a4e 100%);
+      color: #fff;
+      padding: 22px 14px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 86% 18%, rgba(235,175,65,0.22), transparent 45%),
+                  radial-gradient(circle at 8% 92%, rgba(255,255,255,0.08), transparent 40%);
+      pointer-events: none;
+    }
+    .hero-inner { max-width: 1180px; margin: 0 auto; position: relative; z-index: 1; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.24);
+      padding: 4px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+    }
+    .save-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      background: rgba(21, 102, 52, 0.35); border: 1px solid rgba(154, 230, 180, 0.48);
+      color: #dcfce7; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .hero-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .hero-btn {
+      border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.12);
+      color: #fff; font-family: inherit; font-size: 0.73rem; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+    }
+    .hero-btn:hover { background: rgba(255,255,255,0.22); }
+    .hero-btn.gold { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .hero h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); font-weight: 800; line-height: 1.22; margin-bottom: 6px; }
+    .hero p.subtitle { font-size: 0.85rem; color: rgba(255,255,255,0.88); max-width: 780px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+    @media (min-width: 760px) {
+      .hero { padding: 30px 20px 36px; }
+      .hero-stats { grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    }
+    .stat-box { background: rgba(255,255,255,0.11); border: 1px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 9px 12px; }
+    .stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.78); display: block; }
+    .stat-val { font-size: 0.86rem; font-weight: 700; color: #fff; margin-top: 2px; display: block; }
+
+    /* Container */
+    .container { max-width: 1180px; margin: -18px auto 0; padding: 0 11px; position: relative; z-index: 2; }
+    @media (min-width: 760px) { .container { padding: 0 18px; } }
+
+    /* Desktop Tabs */
+    .top-tabs {
+      display: none; background: var(--surface); padding: 8px; border-radius: var(--radius);
+      border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px;
+      align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    @media (min-width: 820px) {
+      .top-tabs { display: flex; }
+      body { padding-bottom: 44px; }
+      .bottom-nav { display: none !important; }
+    }
+    .tabs-group { display: flex; gap: 5px; flex-wrap: wrap; }
+    .tab-btn {
+      border: none; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 0.85rem; font-weight: 700; padding: 9px 14px; border-radius: 10px; cursor: pointer;
+    }
+    .tab-btn:hover { background: var(--surface-soft); color: var(--forest); }
+    .tab-btn.active { background: var(--forest); color: #fff; }
+
+    /* Mobile Bottom Nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; height: var(--bottom-nav-h);
+      background: rgba(255,255,255,0.97); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center;
+      z-index: 50; padding-bottom: env(safe-area-inset-bottom, 0); box-shadow: 0 -6px 20px rgba(0,0,0,0.06);
+    }
+    .bnav-btn {
+      flex: 1; height: 100%; border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      color: var(--muted); font-family: inherit; font-size: 0.67rem; font-weight: 700; cursor: pointer;
+    }
+    .bnav-btn .ico { font-size: 1.18rem; line-height: 1; padding: 2px 10px; border-radius: 999px; }
+    .bnav-btn.active { color: var(--forest); }
+    .bnav-btn.active .ico { background: var(--surface-soft); }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border);
+      box-shadow: var(--shadow); padding: 14px; margin-bottom: 14px;
+    }
+    @media (min-width: 760px) { .section-card { padding: 22px; margin-bottom: 18px; } }
+    .section-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+      gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid var(--surface-soft);
+    }
+    .section-head h2 { font-size: 1.12rem; font-weight: 800; color: var(--forest); line-height: 1.28; }
+    @media (min-width: 760px) { .section-head h2 { font-size: 1.28rem; } }
+    .section-head p { font-size: 0.81rem; color: var(--muted); margin-top: 2px; }
+
+    /* Controls Bar */
+    .studio-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 660px) { .studio-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1040px) { .studio-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ctrl-box { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; }
+    .ctrl-label { display: block; font-size: 0.69rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sage); margin-bottom: 5px; }
+    .time-input {
+      width: 100%; font-family: inherit; font-size: 1.02rem; font-weight: 800; color: var(--forest);
+      background: #fff; border: 1.5px solid #bfd0c4; border-radius: 9px; padding: 6px 9px;
+    }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .mini-chip {
+      border: 1px solid var(--border); background: #fff; color: var(--text); font-family: inherit;
+      font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 999px; cursor: pointer;
+    }
+    .mini-chip.active, .mini-chip:hover { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .toggle-line { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; font-weight: 600; margin-top: 6px; cursor: pointer; }
+    .toggle-line input { width: 17px; height: 17px; accent-color: var(--forest); }
+    select.clean-select {
+      width: 100%; font-family: inherit; font-size: 0.82rem; font-weight: 700; color: var(--forest);
+      background: #fff; border: 1.5px solid #bfd0c4; border-radius: 9px; padding: 7px 9px;
+    }
+
+    /* Day Switcher & Summary */
+    .day-switcher { display: flex; gap: 8px; margin-bottom: 12px; }
+    .day-pill {
+      flex: 1; border: 1.5px solid var(--border); background: #fff; color: var(--muted);
+      font-family: inherit; font-size: 0.84rem; font-weight: 800; padding: 10px; border-radius: 12px; cursor: pointer; text-align: center;
+    }
+    .day-pill.active { background: var(--forest); color: #fff; border-color: var(--forest); box-shadow: 0 4px 12px rgba(15,56,41,0.18); }
+
+    .summary-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; background: var(--surface-soft);
+      border: 1px solid #d1e1d5; border-radius: 12px; padding: 10px 12px; margin-bottom: 12px;
+      align-items: center; justify-content: space-between;
+    }
+    .sum-items { display: flex; flex-wrap: wrap; gap: 6px 13px; font-size: 0.78rem; }
+    .sum-item strong { color: var(--forest); }
+    .sum-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    /* Buttons */
+    .btn-sm {
+      border: 1px solid var(--border); background: #fff; color: var(--forest); font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; padding: 6px 10px; border-radius: 8px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+    }
+    .btn-sm:hover { background: var(--surface-soft); }
+    .btn-sm.primary { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .btn-sm.amber { background: var(--amber-soft); color: var(--amber-text); border-color: #ecd1a2; }
+    .btn-sm.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+    .btn-sm.danger { background: #fff1f1; color: var(--must); border-color: #f4b6b6; }
+    .btn-sm.danger:hover { background: #fee2e2; }
+
+    /* Badges */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px 8px;
+      border-radius: 999px; font-size: 0.69rem; font-weight: 800; white-space: nowrap;
+    }
+    .b-must-try { background: var(--must); color: #fff; letter-spacing: 0.01em; }
+    .b-must-soft { background: var(--must-soft); color: var(--must); border: 1px solid var(--must-border); }
+    .b-opt { background: var(--amber-soft); color: var(--amber-text); }
+    .b-car { background: var(--car-soft); color: var(--car); }
+    .b-jeep { background: var(--jeep-soft); color: var(--jeep); }
+    .b-food { background: var(--food-soft); color: var(--food); }
+    .b-shop { background: var(--shop-soft); color: var(--shop); }
+    .b-stay { background: var(--stay-soft); color: var(--stay); }
+    .b-ok { background: var(--ok-soft); color: var(--ok); }
+    .b-warn { background: #fff0f0; color: var(--must); border: 1px solid #f7c5c5; }
+    .b-info { background: var(--surface-soft); color: var(--muted); }
+
+    /* Timeline Cards */
+    .timeline { display: flex; flex-direction: column; gap: 10px; }
+    .travel-connector { display: flex; align-items: center; gap: 8px; padding: 0 10px; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .travel-connector::before { content: ""; width: 2px; height: 16px; background: #b5cbbd; margin-left: 12px; border-radius: 2px; }
+    .stop-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .stop-card.cat-jeep { border-left: 5px solid var(--jeep); background: #fffaf7; }
+    .stop-card.cat-food { border-left: 5px solid var(--food); background: #fffbfc; }
+    .stop-card.cat-shop { border-left: 5px solid var(--shop); background: #fcfaff; }
+    .stop-card.cat-stay { border-left: 5px solid var(--stay); background: #f9f8fe; }
+    .stop-card.cat-car { border-left: 5px solid var(--car); }
+    .stop-card.has-warn { border-color: #e5ad4e; box-shadow: 0 0 0 2px rgba(229,173,78,0.16); }
+
+    .stop-clickable { cursor: pointer; }
+    .stop-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .stop-time-wrap { display: flex; flex-direction: column; min-width: 82px; }
+    .stop-clock { font-size: 0.94rem; font-weight: 800; color: var(--forest); line-height: 1.2; }
+    .stop-clock-end { font-size: 0.71rem; color: var(--muted); font-weight: 600; }
+    .stop-title-col { flex: 1; min-width: 0; }
+    .stop-name { font-size: 0.94rem; font-weight: 800; color: var(--text); line-height: 1.26; }
+    .stop-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .tap-hint { font-size: 0.7rem; color: var(--forest-mid); font-weight: 700; white-space: nowrap; align-self: center; }
+
+    .stop-controls {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 9px;
+      border-top: 1px solid #ecf1ed; align-items: center; justify-content: space-between;
+    }
+    .ctrl-group { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .prio-select {
+      font-family: inherit; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid #bfd0c4; background: var(--surface-alt); color: var(--forest);
+      border-radius: 8px; padding: 5px 7px; cursor: pointer;
+    }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: #fff; }
+    .stepper button { border: none; background: var(--surface-soft); color: var(--forest); font-weight: 800; font-size: 0.85rem; width: 25px; height: 25px; cursor: pointer; }
+    .stepper span { padding: 0 6px; font-size: 0.72rem; font-weight: 700; min-width: 40px; text-align: center; }
+    .icon-btn {
+      border: 1px solid var(--border); background: #fff; color: var(--forest); font-family: inherit;
+      font-size: 0.74rem; font-weight: 800; height: 27px; min-width: 27px; padding: 0 6px; border-radius: 8px; cursor: pointer;
+    }
+    .icon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .icon-btn.danger { color: var(--must); border-color: #f3c4c0; background: #fff9f9; }
+    .link-sm { display: inline-flex; align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; color: var(--forest-mid); text-decoration: none; }
+    .link-sm:hover { text-decoration: underline; }
+
+    /* Inline Meal Pick */
+    .meal-pick { margin-top: 8px; background: #fff; border: 1px dashed #d6a4ba; border-radius: 10px; padding: 7px 9px; }
+    .meal-pick-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .meal-pick-head span { font-size: 0.69rem; font-weight: 800; color: var(--food); text-transform: uppercase; }
+    .meal-meta { font-size: 0.74rem; color: var(--muted); margin-top: 4px; display: flex; flex-wrap: wrap; gap: 5px 10px; align-items: center; }
+
+    /* Standby / Skipped Trays */
+    .tray-box { margin-top: 14px; background: var(--surface-alt); border: 1.5px dashed #b9ccb9; border-radius: 14px; padding: 12px; }
+    .tray-box.skipped { background: #fafafa; border-color: #d6d6d6; }
+    .tray-title { font-size: 0.84rem; font-weight: 800; color: var(--forest); margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+    .tray-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    @media (min-width: 720px) { .tray-grid { grid-template-columns: repeat(2, 1fr); } }
+    .tray-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 11px; padding: 9px 11px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .tray-card-info { flex: 1; min-width: 0; cursor: pointer; }
+    .tray-card-info strong { font-size: 0.83rem; display: block; color: var(--text); }
+    .tray-card-info small { font-size: 0.72rem; color: var(--muted); display: block; }
+
+    /* Directory Filters & Cards */
+    .filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    @media (min-width: 760px) { .filter-bar { flex-direction: row; align-items: center; } }
+    .search-input {
+      flex: 1; font-family: inherit; font-size: 0.85rem; padding: 9px 12px;
+      border: 1.5px solid var(--border); border-radius: 10px; background: #fff;
+    }
+    .pill-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .pill-scroll::-webkit-scrollbar { display: none; }
+    .fpill {
+      border: 1px solid var(--border); background: #fff; color: var(--text); font-family: inherit;
+      font-size: 0.74rem; font-weight: 700; padding: 6px 11px; border-radius: 999px; white-space: nowrap; cursor: pointer;
+    }
+    .fpill.active { background: var(--forest); color: #fff; border-color: var(--forest); }
+    .fpill.must-pill.active { background: var(--must); border-color: var(--must); }
+
+    .group-header {
+      font-size: 0.91rem; font-weight: 800; padding: 7px 11px; border-radius: 10px;
+      margin: 16px 0 8px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+    }
+    .gh-must { background: var(--must-soft); color: var(--must); border: 1px solid var(--must-border); }
+    .gh-opt { background: var(--surface-soft); color: var(--forest); }
+    .gh-food { background: var(--food-soft); color: var(--food); }
+    .gh-shop { background: var(--shop-soft); color: var(--shop); }
+
+    .cards-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .cards-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1020px) { .cards-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .dir-card {
+      border: 1.5px solid var(--border); border-radius: 14px; padding: 12px;
+      background: #fff; display: flex; flex-direction: column; gap: 5px;
+      transition: transform 0.12s ease;
+    }
+    .dir-card:active { transform: scale(0.99); }
+    .dir-card.is-must { border: 2px solid #e6a8a8; background: #fffdfd; }
+    .dir-card.is-opt { border: 1px solid var(--border); background: #fff; }
+    .dir-card.is-selected { border: 2px solid var(--forest); background: #f6fbf7; }
+    .dir-body { cursor: pointer; flex: 1; }
+    .dir-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; }
+    .dir-name { font-size: 0.92rem; font-weight: 800; color: var(--forest); line-height: 1.25; }
+    .rating-pill { background: var(--ok-soft); color: var(--ok); font-weight: 800; font-size: 0.7rem; padding: 2px 7px; border-radius: 999px; white-space: nowrap; }
+    .dir-meta { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+    .dir-short { font-size: 0.79rem; color: #2d3d34; margin-top: 4px; }
+    .dir-foot {
+      margin-top: 8px; padding-top: 8px; border-top: 1px solid #edf2ee;
+      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: space-between;
+    }
+
+    /* Table View */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 700px; font-size: 0.82rem; }
+    thead th { background: var(--forest); color: #fff; padding: 10px 11px; text-align: left; font-size: 0.76rem; }
+    tbody td { padding: 10px 11px; border-bottom: 1px solid #e6eee8; vertical-align: top; }
+    tbody tr:nth-child(even) { background: #fafcfa; }
+
+    /* Budget & Booking */
+    .mini-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+    @media (min-width: 960px) { .mini-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+    .mini-card { background: var(--surface-soft); border: 1px solid #d5e2d8; border-radius: 12px; padding: 11px; }
+    .mini-card h4 { font-size: 0.69rem; color: var(--sage); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 2px; }
+    .mini-card p { font-size: 0.94rem; font-weight: 800; color: var(--forest); }
+    .mini-card small { font-size: 0.73rem; color: var(--muted); display: block; margin-top: 2px; }
+
+    /* Checklists */
+    .check-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    @media (min-width: 680px) { .check-grid { grid-template-columns: repeat(2, 1fr); } }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 9px; background: var(--surface-alt);
+      border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; cursor: pointer; font-size: 0.83rem;
+    }
+    .check-item input { margin-top: 2px; width: 17px; height: 17px; accent-color: var(--forest); }
+    .check-item.done { opacity: 0.56; text-decoration: line-through; }
+
+    /* Notice */
+    .notice { background: var(--amber-soft); border-left: 4px solid var(--amber); border-radius: 10px; padding: 10px 13px; font-size: 0.8rem; color: var(--amber-text); margin-top: 12px; }
+    .notice.jeep { background: var(--jeep-soft); border-left-color: var(--jeep); color: #6e290f; }
+
+    /* Bottom Sheet / Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(9, 25, 19, 0.56); backdrop-filter: blur(3px);
+      display: flex; align-items: flex-end; justify-content: center; z-index: 100; padding: 0;
+    }
+    @media (min-width: 640px) { .modal-backdrop { align-items: center; padding: 16px; } }
+    .modal {
+      background: #fff; width: 100%; max-width: 560px; border-radius: 20px 20px 0 0;
+      padding: 18px 16px 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.24);
+      max-height: 88vh; overflow-y: auto; animation: slideUp 0.18s ease-out;
+    }
+    @media (min-width: 640px) { .modal { border-radius: 18px; padding: 22px; } }
+    @keyframes slideUp { from { transform: translateY(24px); opacity: 0.7; } to { transform: translateY(0); opacity: 1; } }
+    .sheet-handle { width: 40px; height: 4px; border-radius: 99px; background: #d5ded8; margin: 0 auto 12px; }
+    @media (min-width: 640px) { .sheet-handle { display: none; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .modal-head h3 { font-size: 1.12rem; font-weight: 800; color: var(--forest); line-height: 1.25; }
+    .detail-block { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 11px 13px; margin-top: 10px; }
+    .detail-block h4 { font-size: 0.76rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--forest); margin-bottom: 6px; }
+    .detail-block.must-block { background: var(--must-soft); border-color: var(--must-border); }
+    .detail-block.must-block h4 { color: var(--must); }
+    .detail-block.warn-block { background: var(--amber-soft); border-color: #ecd1a2; }
+    .detail-block.warn-block h4 { color: var(--amber-text); }
+    .bullet-list { margin: 0 0 0 17px; font-size: 0.83rem; color: #24332b; }
+    .bullet-list li { margin-bottom: 4px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .modal-actions .btn-sm { flex: 1; justify-content: center; padding: 10px 12px; font-size: 0.82rem; }
+
+    .form-row { margin-bottom: 10px; }
+    .form-row label { display: block; font-size: 0.74rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .form-row input, .form-row select, .form-row textarea {
+      width: 100%; font-family: inherit; font-size: 0.88rem; padding: 9px 11px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+    }
+    .form-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .price-big { font-size: 1.15rem; font-weight: 800; color: var(--jeep); margin: 4px 0; }
+    .price-big span { font-size: 0.74rem; color: var(--muted); font-weight: 500; }
+
+    .save-option-card {
+      background: var(--surface-alt); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
+    .save-option-card h4 { font-size: 0.84rem; font-weight: 800; color: var(--forest); margin-bottom: 4px; }
+    .save-option-card p { font-size: 0.77rem; color: var(--muted); margin-bottom: 8px; }
+
+    .toast {
+      position: fixed; bottom: calc(var(--bottom-nav-h) + 14px); left: 50%; transform: translateX(-50%);
+      background: var(--forest); color: #fff; padding: 9px 16px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 700; z-index: 140; box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+      white-space: nowrap; display: flex; align-items: center; gap: 10px;
+    }
+    @media (min-width: 820px) { .toast { bottom: 24px; } }
+    .toast-undo {
+      border: 1px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.16);
+      color: #fff; font-family: inherit; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; cursor: pointer;
+    }
+    .hidden { display: none !important; }
+    footer { max-width: 1180px; margin: 18px auto 0; padding: 0 14px; text-align: center; color: var(--muted); font-size: 0.74rem; }
+
+    @media print {
+      body { background: #fff; padding-bottom: 0; font-size: 11px; }
+      .top-tabs, .bottom-nav, .stop-controls, .sum-actions, .hero-actions, .day-switcher, .filter-bar, .tray-box, .tap-hint { display: none !important; }
+      .tab-panel { display: block !important; }
+      .section-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .hero { background: #0f3829 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <div class="hero-badge">🎄 Dec 24–25, 2026 • Interactive Studio</div>
+          <span class="save-pill" id="save-status">✓ Saved</span>
+        </div>
+        <div class="hero-actions">
+          <button class="hero-btn gold" onclick="openSaveModal()">💾 Save Changes</button>
+          <button class="hero-btn" onclick="openShareModal()">📲 Share</button>
+          <button class="hero-btn" onclick="openCustomModal()">+ Custom</button>
+          <button class="hero-btn" onclick="window.print()">🖨️ PDF</button>
+          <button class="hero-btn" onclick="openResetModal()">↺ Reset</button>
+        </div>
+      </div>
+      <h1>Vagamon Trip Studio</h1>
+      <p class="subtitle">Tap <strong>any place, restaurant, or shop</strong> to view must-do activities, must-order dishes &amp; tips — then add, reorder, or remove stops with instant time recalculation.</p>
+      <div class="hero-stats">
+        <div class="stat-box"><span class="stat-label">Stay (#PVV0000886)</span><span class="stat-val">Priyas Villa by VOYE</span></div>
+        <div class="stat-box"><span class="stat-label">Check-In / Check-Out</span><span class="stat-val">24 Dec 2 PM → 25 Dec 11 AM</span></div>
+        <div class="stat-box"><span class="stat-label">Party &amp; Rooms</span><span class="stat-val">5 Adults + 1 Infant (2)</span></div>
+        <div class="stat-box"><span class="stat-label">Pending Estimate</span><span class="stat-val" id="hero-budget">₹2,360 + ~₹2,000 jeep</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Desktop Tabs -->
+    <nav class="top-tabs">
+      <div class="tabs-group">
+        <button class="tab-btn active" data-tab="planner">🗓️ My Plan</button>
+        <button class="tab-btn" data-tab="places">🗺️ Places to Visit</button>
+        <button class="tab-btn" data-tab="food">🍽️ Restaurants</button>
+        <button class="tab-btn" data-tab="shop">🛍️ Shopping</button>
+        <button class="tab-btn" data-tab="more">✅ Jeep &amp; Booking</button>
+      </div>
+    </nav>
+
+    <!-- ============ TAB: PLANNER ============ -->
+    <div class="tab-panel" data-panel="planner">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>⚙️ Variable Timings &amp; Traffic Pace</h2>
+            <p>Change departure time or pace — every arrival, closing alert &amp; check-in hold updates immediately.</p>
+          </div>
+        </div>
+        <div class="studio-grid">
+          <div class="ctrl-box">
+            <label class="ctrl-label" for="inp-d1-depart">Day 1 Depart (Kudappanakunnu)</label>
+            <input type="time" id="inp-d1-depart" class="time-input" value="06:30" />
+            <div class="preset-row" data-preset="d1Depart">
+              <button class="mini-chip" data-val="05:30">5:30</button>
+              <button class="mini-chip" data-val="06:00">6:00</button>
+              <button class="mini-chip" data-val="06:30">6:30</button>
+              <button class="mini-chip" data-val="07:30">7:30</button>
+              <button class="mini-chip" data-val="08:30">8:30</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label class="ctrl-label" id="lbl-d2-morning" for="inp-d2-safari">Day 2 Jeep Safari Start</label>
+            <input type="time" id="inp-d2-safari" class="time-input" value="05:30" />
+            <div class="preset-row" data-preset="d2Safari">
+              <button class="mini-chip" data-val="05:15">5:15</button>
+              <button class="mini-chip" data-val="05:30">5:30</button>
+              <button class="mini-chip" data-val="06:00">6:00</button>
+              <button class="mini-chip" data-val="06:30">6:30</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label class="ctrl-label" for="inp-d2-leave">Day 2 Check-Out / Leave Villa</label>
+            <input type="time" id="inp-d2-leave" class="time-input" value="11:00" />
+            <div class="preset-row" data-preset="d2Leave">
+              <button class="mini-chip" data-val="09:30">9:30</button>
+              <button class="mini-chip" data-val="10:30">10:30</button>
+              <button class="mini-chip" data-val="11:00">11:00</button>
+            </div>
+          </div>
+          <div class="ctrl-box">
+            <label class="ctrl-label" for="sel-buffer">Holiday Traffic &amp; Infant Buffer</label>
+            <select id="sel-buffer" class="clean-select">
+              <option value="0">Normal pace (+0% drive)</option>
+              <option value="15">Christmas moderate (+15%)</option>
+              <option value="30">Peak holiday / slow (+30%)</option>
+            </select>
+            <label class="toggle-line">
+              <span>Hold check-in until 2:00 PM</span>
+              <input type="checkbox" id="chk-hold-checkin" checked />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="day-switcher">
+          <button class="day-pill active" data-day="1">Day 1 • Thu, Dec 24</button>
+          <button class="day-pill" data-day="2">Day 2 • Fri, Dec 25</button>
+        </div>
+
+        <div id="day-summary" class="summary-strip"></div>
+        <div id="schedule-container"></div>
+        <div class="tray-box" id="optional-tray"></div>
+        <div class="tray-box skipped" id="skipped-tray"></div>
+
+        <div class="notice">
+          <strong>Tip:</strong> Add more sights, restaurants, or shops from the <strong>Places</strong>, <strong>Food</strong>, or <strong>Shop</strong> tabs. Tap any card to see must-do notes &amp; tips. Drive durations are approximate estimates; Christmas crowds may add 30–60 mins.
+        </div>
+      </section>
+    </div>
+
+    <!-- ============ TAB: PLACES TO VISIT ============ -->
+    <div class="tab-panel hidden" data-panel="places">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🗺️ Places to Visit — Vagamon &amp; En Route</h2>
+            <p><strong>🔥 Must Visit</strong> highlights are grouped first. Tap any card to see things to do &amp; tips, then add to Day 1 / Day 2 or remove anytime.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="place-search" class="search-input" placeholder="Search place, waterfall, bridge, hill, en-route..." />
+          <div class="pill-scroll" id="place-filters">
+            <button class="fpill active" data-f="all">All</button>
+            <button class="fpill must-pill" data-f="must">🔥 Must Visit</button>
+            <button class="fpill" data-f="optional">◎ Optional</button>
+            <button class="fpill" data-f="vagamon">In Vagamon</button>
+            <button class="fpill" data-f="enroute">En Route</button>
+            <button class="fpill" data-f="jeep">🚙 Off-Road Jeep</button>
+            <button class="fpill" data-f="infant">👶 Easy w/ Infant</button>
+          </div>
+        </div>
+        <div id="places-directory"></div>
+      </section>
+    </div>
+
+    <!-- ============ TAB: RESTAURANTS ============ -->
+    <div class="tab-panel hidden" data-panel="food">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🍽️ Best Hotels &amp; Restaurants Along Your Route</h2>
+            <p><strong>🔥 Must Try</strong> picks are grouped first. Tap any restaurant to see must-order dishes &amp; tips, or set it directly in your plan.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="food-search" class="search-input" placeholder="Search restaurant, town, or dish (biriyani, chattichoru, veg)..." />
+          <div class="pill-scroll" id="food-filters">
+            <button class="fpill active" data-f="all">All</button>
+            <button class="fpill must-pill" data-f="must">🔥 Must Try</button>
+            <button class="fpill" data-f="breakfast">Breakfast</button>
+            <button class="fpill" data-f="midway">Mid-Way</button>
+            <button class="fpill" data-f="vagamon">Vagamon</button>
+            <button class="fpill" data-f="return">Return Dinner</button>
+            <button class="fpill" data-f="veg">Pure Veg</button>
+            <button class="fpill" data-f="cafe">Tea / Café</button>
+          </div>
+        </div>
+        <div id="food-directory"></div>
+      </section>
+    </div>
+
+    <!-- ============ TAB: SHOPPING ============ -->
+    <div class="tab-panel hidden" data-panel="shop">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🛍️ Shopping Guide — Vagamon &amp; On the Way</h2>
+            <p><strong>🔥 Must Buy</strong> stops first. Tap any shop to see what to buy, then add to Day 1 / Day 2 or remove.</p>
+          </div>
+        </div>
+        <div class="filter-bar">
+          <input type="search" id="shop-search" class="search-input" placeholder="Search tea, spices, chocolate, honey, chips, cake..." />
+          <div class="pill-scroll" id="shop-filters">
+            <button class="fpill active" data-f="all">All</button>
+            <button class="fpill must-pill" data-f="must">🔥 Must Buy</button>
+            <button class="fpill" data-f="vagamon">In Vagamon</button>
+            <button class="fpill" data-f="elappara">Elappara / Kuttikkanam</button>
+            <button class="fpill" data-f="route">Kanjirappally / Punalur</button>
+          </div>
+        </div>
+        <div id="shop-directory"></div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🧺 Must-Buy Souvenir Checklist</h2>
+            <p>Tap to tick off as you shop (auto-saved on this device).</p>
+          </div>
+        </div>
+        <div class="check-grid" id="shop-bag"></div>
+      </section>
+    </div>
+
+    <!-- ============ TAB: MORE (JEEP + BOOKING + CHECKLIST) ============ -->
+    <div class="tab-panel hidden" data-panel="more">
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🚙 4x4 Jeep Safari Package Selector</h2>
+            <p>One private jeep typically seats up to 7 (priced per jeep, not per head). Switching updates your timeline &amp; budget live.</p>
+          </div>
+        </div>
+        <div class="cards-grid" id="jeep-cards"></div>
+        <h3 style="margin-top:16px;font-size:0.96rem;font-weight:800;color:var(--forest);">📞 Top-Rated Jeep Operators (Tap to Call)</h3>
+        <div class="cards-grid" style="margin-top:8px;" id="jeep-operators"></div>
+        <div class="notice jeep">
+          <strong>Infant tip:</strong> Uluppuni off-road tracks are bumpy and the tunnel is dark and slippery. 1–2 adults can stay back at Priyas Villa with the baby while others take the safari. Also ask the caretaker (<a class="link-sm" href="tel:+919539690660">+91 95396 90660</a>) for villa-gate pickup and confirm fuel/ticket inclusions.
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>🏨 Confirmed Stay &amp; Live Cost Estimate</h2>
+            <p>Reservation #PVV0000886 • Priyas Villa Vagamon by VOYE HOMES (Near Orion County, Uluppuni, Vagamon, Kerala 685503)</p>
+          </div>
+        </div>
+        <div class="mini-grid" id="budget-cards"></div>
+        <div class="notice">
+          <strong>Key Villa Notes:</strong> Valid govt. photo ID mandatory for all adults • Early check-in subject to availability • 100% cancellation/no-show fee on/after Dec 19, 2026 • Last ~1 km is a narrow, steep tea-estate road (drive slowly) • No working lift reported for first-floor rooms (keep infant bag light!).<br/>
+          Contacts: <a class="link-sm" href="tel:+919539690660">+91 95396 90660</a> / <a class="link-sm" href="tel:+919745430660">+91 97454 30660</a> • Support: <a class="link-sm" href="tel:+919633123888">+91 96331 23888</a>
+        </div>
+      </section>
+
+      <section class="section-card">
+        <div class="section-head">
+          <div>
+            <h2>✅ Packing &amp; Pre-Trip Checklist</h2>
+            <p>Dec 24–25 forecast: ~29°C / 17–19°C, cloudy with chance of late showers.</p>
+          </div>
+        </div>
+        <div class="check-grid" id="prep-checklist"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Booking #PVV0000886 • Priyas Villa Vagamon by VOYE HOMES • Dec 24–25, 2026</p>
+    <p>Changes save automatically in this browser. Recheck holiday hours &amp; Glass Bridge status locally.</p>
+  </footer>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="planner"><span class="ico">🗓️</span><span>Plan</span></button>
+    <button class="bnav-btn" data-tab="places"><span class="ico">🗺️</span><span>Places</span></button>
+    <button class="bnav-btn" data-tab="food"><span class="ico">🍽️</span><span>Food</span></button>
+    <button class="bnav-btn" data-tab="shop"><span class="ico">🛍️</span><span>Shop</span></button>
+    <button class="bnav-btn" data-tab="more"><span class="ico">✅</span><span>More</span></button>
+  </nav>
+
+  <!-- Bottom Sheet: Item Details -->
+  <div id="detail-modal" class="modal-backdrop hidden">
+    <div class="modal" id="detail-modal-content"></div>
+  </div>
+
+  <!-- Modal: Custom Stop -->
+  <div id="custom-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-head"><h3>+ Add Custom Stop</h3><button class="icon-btn" onclick="closeModal('custom-modal')">✕</button></div>
+      <div class="form-row"><label>Place / Stop Name *</label><input type="text" id="cust-name" placeholder="e.g., Tea Break or Photo Stop" /></div>
+      <div class="form-2">
+        <div class="form-row"><label>Day</label><select id="cust-day"><option value="1">Day 1 (Dec 24)</option><option value="2">Day 2 (Dec 25)</option></select></div>
+        <div class="form-row"><label>Category</label><select id="cust-cat"><option value="car">🚗 Sightseeing</option><option value="food">🍽️ Food / Tea</option><option value="shop">🛍️ Shopping</option><option value="jeep">🚙 Jeep / Adventure</option></select></div>
+      </div>
+      <div class="form-2">
+        <div class="form-row"><label>Drive from prev (min)</label><input type="number" id="cust-travel" value="20" min="0" max="300" /></div>
+        <div class="form-row"><label>Stay duration (min)</label><input type="number" id="cust-dur" value="40" min="5" max="360" /></div>
+      </div>
+      <div class="form-row"><label>Priority</label><select id="cust-status"><option value="must">🔥 Must Visit (Included)</option><option value="optional_on">◎ Optional (Included)</option><option value="optional_off">💤 Hold / Standby</option></select></div>
+      <div class="form-row"><label>Important notes / items to do</label><textarea id="cust-note" rows="2" placeholder="What not to miss..."></textarea></div>
+      <div class="modal-actions">
+        <button class="btn-sm" onclick="closeModal('custom-modal')">Cancel</button>
+        <button class="btn-sm primary" onclick="saveCustomStop()">Add to Plan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Share WhatsApp Plan -->
+  <div id="share-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-head"><h3>📲 Share Family Plan</h3><button class="icon-btn" onclick="closeModal('share-modal')">✕</button></div>
+      <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">Ready to paste into your WhatsApp group:</p>
+      <textarea id="share-text" rows="13" readonly style="width:100%;font-family:inherit;font-size:0.77rem;padding:10px;border:1px solid var(--border);border-radius:10px;background:#f9fbf9;"></textarea>
+      <div class="modal-actions">
+        <button class="btn-sm" onclick="closeModal('share-modal')">Close</button>
+        <button class="btn-sm primary" onclick="copyShareText()">📋 Copy Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Save & Backup Plan -->
+  <div id="save-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-head"><h3>💾 Save &amp; Backup Your Plan</h3><button class="icon-btn" onclick="closeModal('save-modal')">✕</button></div>
+      <p style="font-size:0.8rem;color:var(--muted);">Your edits auto-save in this browser. Download the updated HTML file to keep a permanent portable copy with all your changes baked inside.</p>
+
+      <div class="save-option-card">
+        <h4>1. Quick Save to This Browser</h4>
+        <p id="save-modal-status">Last saved: just now</p>
+        <button class="btn-sm primary" style="width:100%;justify-content:center;padding:9px;" onclick="manualSaveNow()">✓ Save Changes Now</button>
+      </div>
+
+      <div class="save-option-card" style="border-color:var(--forest-mid);background:#f4fbf6;">
+        <h4>2. Download Updated HTML (Changes Baked In!)</h4>
+        <p>Downloads <strong>vagamon-my-saved-plan.html</strong> containing all your timings, added/removed places, chosen restaurants, and checklists. Open offline on any phone or PC!</p>
+        <button class="btn-sm primary" style="width:100%;justify-content:center;padding:10px;" onclick="downloadSavedHtml()">⬇️ Download Saved HTML File</button>
+      </div>
+
+      <div class="save-option-card">
+        <h4>3. JSON Backup / Restore</h4>
+        <p>Export a tiny backup file or load a previous backup.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn-sm" style="flex:1;justify-content:center;padding:8px;" onclick="exportBackupJson()">📤 Export JSON</button>
+          <button class="btn-sm" style="flex:1;justify-content:center;padding:8px;" onclick="document.getElementById('inp-import-json').click()">📥 Load JSON</button>
+          <input type="file" id="inp-import-json" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Confirmation (replaces native confirm()) -->
+  <div id="reset-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <div class="modal-head"><h3>↺ Reset Planner?</h3><button class="icon-btn" onclick="closeModal('reset-modal')">✕</button></div>
+      <p style="font-size:0.83rem;color:var(--muted);">This will reset all departure times, imported/custom stops, priorities, and checklists back to default.</p>
+      <div class="modal-actions">
+        <button class="btn-sm" onclick="closeModal('reset-modal')">Cancel</button>
+        <button class="btn-sm danger" onclick="confirmReset()">Reset All</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Embedded Saved State (Auto-populated when downloading saved HTML) -->
+  <script id="saved-trip-state" type="application/json">{}</script>
+
+  <script>
+    // =========================================================================
+    // MASTER VERIFIED CATALOGS (29 Places, 27 Restaurants, 22 Shops, Jeep)
+    // =========================================================================
+    const PLACES_CATALOG = [
+      // MUST VISIT (7)
+      {
+        id:'p_meadows', tier:'must', zone:'vagamon', loc:'meadows', cat:'car', icon:'🌅',
+        name:'Vagamon Meadows', area:'Vagamon–Elappara Rd', rating:'4.4', hours:'9:00 AM – 6:00 PM',
+        openMin:540, closeMin:1080, dur:60, estFee:0, infant:true, defaultDay:1,
+        short:'Iconic rolling green hills & sunset mist',
+        mustDo:['Walk the gentle grassy slopes at golden hour (4:30–6:00 PM) for misty hillside photos','Relax on a picnic blanket with the family & let everyone stretch','Spot the small interlocked ponds between meadows'],
+        tips:['Little shelter from wind/rain — pack a warm jacket & cap for the baby','Better with a baby carrier than a stroller','Arrive by ~4:45 PM to beat peak Christmas sunset crowds']
+      },
+      {
+        id:'p_pine', tier:'must', zone:'vagamon', loc:'pine', cat:'car', icon:'🌲',
+        name:'Pine Forest Vagamon', area:'Vedikuzhi, Kolahalamedu', rating:'4.4', hours:'10:00 AM – 6:00 PM',
+        openMin:600, closeMin:1080, dur:45, estFee:20, infant:false, defaultDay:1,
+        short:'British-era tall pine slopes & cool shade',
+        mustDo:['Stroll beneath towering British-era pines (~100m walk from road)','Take family portraits with late-afternoon light filtering through trunks','Browse roadside souvenir & snack stalls near entrance'],
+        tips:['Entry ~₹20/adult + paid parking; basic portable toilets','Pine needles on sloped ground are slippery — wear grippy shoes','Not stroller-friendly; carry infant in a sling/carrier']
+      },
+      {
+        id:'p_uluppuni', tier:'must', zone:'jeep', loc:'villa', cat:'jeep', icon:'🚙',
+        name:'Uluppuni Off-Road Circuit (4x4 Jeep)', area:'Uluppuni (near Priyas Villa)', rating:'4.6', hours:'Open 24 hrs (Best 5:30–8:30 AM)',
+        openMin:0, closeMin:1440, dur:180, estFee:0, infant:false, defaultDay:2,
+        short:'Top Station sunrise, Kottamala, 5.5 km tunnel & waterfall',
+        mustDo:['Catch sunrise & floating clouds at Uluppuni Top Station (before 8 AM)','Take panoramic photos at Kottamala & Kaithapathal View Points (Idukki Dam back view)','Walk inside the 5.5 km Uluppuni underground granite tunnel (bring a torch)','Visit Uluppuni Waterfall along the off-road trail'],
+        tips:['Use a 4x4 jeep (~₹2,000/jeep, up to 7 seats) — NOT a regular car','Bumpy trail & dark/slippery tunnel: 1–2 adults can stay with the baby at the villa if preferred','Carry warm jackets, water & grippy footwear']
+      },
+      {
+        id:'p_hillgarden', tier:'must', zone:'vagamon', loc:'garden', cat:'car', icon:'🌺',
+        name:'Vagamon Hill Garden (Orchidarium)', area:'Kolahalamedu (KFDC)', rating:'3.9', hours:'8:00 AM – 6:00 PM',
+        openMin:480, closeMin:1080, dur:60, estFee:25, infant:true, defaultDay:2,
+        short:'Easiest infant-friendly garden + KFDC Eco Shop',
+        mustDo:['Enjoy paved stone pathways, orchids, exotic flowers & tea-estate view','Shop inside KFDC Eco Shop (cardamom, pepper, coffee, wild honey, sandal oil, orchid plants)','Pause at shaded benches, small pond & on-site canteen'],
+        tips:['Entry ~₹25/adult; best easy daytime stop with an infant & elders','Restrooms available inside the grounds']
+      },
+      {
+        id:'p_valanjanganam', tier:'must', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'💧',
+        name:'Valanjanganam Water Falls', area:'En Route • NH 183 near Kuttikkanam', rating:'4.4', hours:'Open 24 hours',
+        openMin:0, closeMin:1440, dur:20, estFee:0, infant:true, defaultDay:2,
+        short:'Effortless roadside 75-ft cascade & hot tea stalls',
+        mustDo:['Zero trekking — pull over on NH 183 for misty waterfall photos','Sip hot tea & local snacks from roadside stalls opposite the falls'],
+        tips:['Gentle winter flow makes a lovely quick breather','Watch for monkeys & slippery viewing edges; limited roadside parking']
+      },
+      {
+        id:'p_panchalimedu', tier:'must', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'⛰️',
+        name:'Panchalimedu View Point', area:'En Route • Kuttikkanam', rating:'4.5', hours:'6:00 AM – 6:30 PM',
+        openMin:360, closeMin:1110, dur:55, estFee:25, infant:true, defaultDay:1,
+        short:'Mythological ridge, paved walkways & wide valley views',
+        mustDo:['Walk paved pathways to Mahabharata rock formations & temple','Grab tea/snacks at entrance cafeteria & enjoy 2,500 ft vistas'],
+        tips:['Entry ~₹25/adult; optional jeep shuttle if skipping the walk up','Basic restrooms & seating; tight parking during peak holidays']
+      },
+      {
+        id:'p_parunthumpara', tier:'must', zone:'enroute', loc:'parunthumpara', cat:'car', icon:'🦅',
+        name:'Parunthumpara View Point', area:'En Route • Peermade', rating:'4.6', hours:'Open 24 hours',
+        openMin:0, closeMin:1440, dur:45, estFee:0, infant:true, defaultDay:2,
+        short:'Dramatic "Eagle Rock" cliffs & sweeping sunset winds',
+        mustDo:['Explore multiple ridge viewpoints at sunset','Enjoy dramatic valley drops surrounded by tea plantations'],
+        tips:['VERY strong wind — bundle the baby warmly!','Ample parking & paid toilets available; adds ~1 hr to return drive']
+      },
+
+      // OPTIONAL IN VAGAMON / JEEP (13)
+      { id:'p_lowerpine', tier:'optional', zone:'vagamon', loc:'pine', cat:'car', icon:'🌲', name:'Lower Pine Forest', area:'Kolahalamedu', rating:'4.5', hours:'9:00 AM – 6:00 PM', openMin:540, closeMin:1080, dur:40, estFee:20, infant:false, defaultDay:1, short:'Quieter side of the pine valley', mustDo:['Walk peaceful pine trails away from main-forest crowds'], tips:['Entry ~₹20/adult; sloped ground — wear grippy shoes'] },
+      { id:'p_tealake', tier:'optional', zone:'vagamon', loc:'lake', cat:'car', icon:'🚣', name:'Vagamon Tea Lake Boating', area:'Old Market', rating:'4.2', hours:'9:30 AM – 5:15 PM', openMin:570, closeMin:1035, dur:45, estFee:0, infant:true, defaultDay:2, short:'Calm pedal/row boating amid tea estates', mustDo:['15–20 min pedal or row boat ride (~₹200–₹300/boat)'], tips:['IMPORTANT: CASH ONLY — no UPI or cards accepted!','Queues grow on Christmas holidays'] },
+      { id:'p_glass', tier:'optional', zone:'vagamon', loc:'park', cat:'car', icon:'🌉', name:'Vagamon Glass Bridge', area:'Inside Adventure Park', rating:'4.2', hours:'9:00 AM – 5:00 PM (check)', openMin:540, closeMin:1020, dur:45, estFee:250, infant:false, defaultDay:2, short:'Cantilever valley glass walk (aiming ~Dec 23 reopen)', mustDo:['Walk out over the valley (15 visitors per slot, ₹250/person)'], tips:['Passed 4-tonne NIT Kozhikode load test in Dec 2026; DTPC aiming ~Dec 23 reopen — verify locally!','Carried infants are generally NOT allowed on the glass bridge'] },
+      { id:'p_advpark', tier:'optional', zone:'vagamon', loc:'park', cat:'jeep', icon:'🎢', name:'Vagamon Adventure Park', area:'Vedikuzhi', rating:'4.1', hours:'9:00 AM – 5:30 PM', openMin:540, closeMin:1050, dur:75, estFee:50, infant:false, defaultDay:2, short:'Zipline, sky cycling & giant swing', mustDo:['Zipline, sky cycling, giant swing / ATV rides (₹150–₹500)'], tips:['Rides charged separately; keep cash handy','Narrow uphill road jams easily after 10 AM'] },
+      { id:'p_paragliding', tier:'optional', zone:'vagamon', loc:'park', cat:'jeep', icon:'🪂', name:'FlyVagamon Paragliding', area:'Adventure Park Launch', rating:'4.5', hours:'8:00 AM – 9:00 AM best', openMin:480, closeMin:990, dur:60, estFee:0, infant:false, defaultDay:2, short:'Tandem flight over Western Ghats (~₹4,500)', mustDo:['10–20 min tandem flight (~₹4,500 incl. GoPro footage)'], tips:['CARD ONLY (no UPI or cash); weather-dependent'] },
+      { id:'p_flower', tier:'optional', zone:'vagamon', loc:'flower', cat:'car', icon:'✨', name:'Vagamon Flower Garden', area:'Near Adventure Park', rating:'4.4', hours:'4:00 PM – 9:00 PM', openMin:960, closeMin:1260, dur:55, estFee:0, infant:true, defaultDay:1, short:'Evening blooms, hilltop swing & light show', mustDo:['Hilltop viewpoint swing in evening mist & water dance light show'], tips:['Easy flat walkways for families'] },
+      { id:'p_thangalpara', tier:'optional', zone:'vagamon', loc:'thangalpara', cat:'car', icon:'🪨', name:'Thangalpara', area:'Kolahalamedu', rating:'4.5', hours:'8:00 AM – 4:30 PM', openMin:480, closeMin:990, dur:50, estFee:0, infant:false, defaultDay:2, short:'Sacred Sufi tomb beside giant spherical rock', mustDo:['~1 km uphill walk to the iconic spherical rock & valley panorama'], tips:['Gates close 4:30 PM; not stroller-friendly'] },
+      { id:'p_echo', tier:'optional', zone:'vagamon', loc:'thangalpara', cat:'car', icon:'📣', name:'Echo Point Vagamon', area:'Kurisumala–Thangalpara Rd', rating:'4.4', hours:'6:00 AM – 6:00 PM', openMin:360, closeMin:1080, dur:25, estFee:0, infant:true, defaultDay:2, short:'Free open viewpoint with natural echo', mustDo:['Test the valley echo & enjoy drifting mist'], tips:['Free entry; NO shops or toilets'] },
+      { id:'p_dairy', tier:'optional', zone:'vagamon', loc:'dairy', cat:'car', icon:'🐄', name:'Kurisumala Dairy Farm', area:'Kurisumala Belt', rating:'4.5', hours:'Check hours locally', dur:35, estFee:0, infant:true, defaultDay:2, short:'Quiet misty pastures & serene hilltop air', mustDo:['Unwind amid quiet hillside pastures'], tips:['Confirm open hours locally before detouring'] },
+      { id:'p_kurishumala', tier:'optional', zone:'vagamon', loc:'kurishumala', cat:'car', icon:'✝️', name:'Kurishumala Hill', area:'Vagamon', rating:'4.5', hours:'Daylight hours', openMin:360, closeMin:1080, dur:75, estFee:0, infant:false, defaultDay:2, short:'Steep pilgrimage climb with wide Ghats view', mustDo:['Hike to the summit cross & chapel'], tips:['Steep & rocky; heavy pilgrimage crowds on Christmas Day'] },
+      { id:'p_murugan', tier:'optional', zone:'vagamon', loc:'murugan', cat:'car', icon:'🦚', name:'Murugan Hill', area:'Opposite Kurisumala', rating:'4.3', hours:'Daylight hours', openMin:360, closeMin:1080, dur:55, estFee:0, infant:false, defaultDay:2, short:'30–45 min hike to rock-cut Murugan temple', mustDo:['Spot peacock statue & reach rock-cut Murugan temple'], tips:['Path gets slippery when wet; carry water'] },
+      { id:'p_marmala', tier:'optional', zone:'jeep', loc:'villa', cat:'jeep', icon:'🌊', name:'Marmala Waterfalls', area:'Teekoy / Erattupetta', rating:'4.5', hours:'5 AM – 7 PM', openMin:300, closeMin:1140, dur:120, estFee:0, infant:false, defaultDay:2, short:'Dramatic forest waterfall (4x4 + 2 km rocky trek)', mustDo:['Photograph the tall cascade inside a rubber estate'], tips:['Requires 4x4 jeep + rocky 2 km trek — skip on 1-night infant trip'] },
+      { id:'p_illikkal', tier:'optional', zone:'jeep', loc:'villa', cat:'jeep', icon:'🏔️', name:'Illikkal Kallu', area:'Erattupetta Route', rating:'4.6', hours:'8:00 AM – 6:00 PM', openMin:480, closeMin:1080, dur:120, estFee:0, infant:false, defaultDay:2, short:'Cloud-wrapped peak (~₹4K jeep combo w/ Marmala)', mustDo:['Summit ridge views above the mist'], tips:['Long & tiring combo; usually skip w/ infant'] },
+
+      // OPTIONAL EN ROUTE (9)
+      { id:'p_punalurbridge', tier:'optional', zone:'enroute', loc:'punalur', cat:'car', icon:'🌉', name:'Punalur Hanging Bridge', area:'En Route • Punalur', rating:'4.5', hours:'9:00 AM – 7:00 PM (Mon closed)', openMin:540, closeMin:1140, dur:25, estFee:0, infant:true, defaultDay:2, short:'Historic 1877 suspension bridge (lit at night)', mustDo:['Walk across the historic pedestrian suspension bridge','See golden-yellow evening lights on the return drive'], tips:['Closed Mondays (open Dec 24 & 25); tight town parking'] },
+      { id:'p_kuriyottumala', tier:'optional', zone:'enroute', loc:'punalur', cat:'car', icon:'🦤', name:'Kuriyottumala View Point & Farm', area:'En Route • Near Punalur', rating:'4.4', hours:'Daytime', openMin:360, closeMin:1080, dur:45, estFee:0, infant:true, defaultDay:1, short:'Butterfly garden, ostrich/emu & kids park', mustDo:['Visit butterfly garden, kids park & ostrich/emu enclosures'], tips:['Calm family rest stop away from town traffic'] },
+      { id:'p_thattathi', tier:'optional', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'🌲', name:'Thattathikanam Pine Garden', area:'En Route • Kuttikkanam', rating:'4.5', hours:'8:00 AM – 6:00 PM', openMin:480, closeMin:1080, dur:25, estFee:40, infant:true, defaultDay:2, short:'Flat roadside mini pine grove', mustDo:['Quick 20-min shaded stroll & photos'], tips:['~₹40/adult; NO public restrooms'] },
+      { id:'p_pattumala', tier:'optional', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'⛪', name:'Pattumala Velankanni Matha Church', area:'En Route • Peermade', rating:'4.7', hours:'Daylight hours', dur:30, estFee:0, infant:true, defaultDay:2, short:'Granite Gothic church amid tea hills', mustDo:['Admire granite Gothic architecture & tea-hill panorama'], tips:['Peaceful ~30 min detour near Peermade'] },
+      { id:'p_mottakunnu', tier:'optional', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'🌄', name:'Mottakunnu Hill View Point', area:'En Route • Kuttikkanam', rating:'4.4', hours:'Open 24 hours', openMin:0, closeMin:1440, dur:40, estFee:0, infant:true, defaultDay:2, short:'Quiet misty hilltop alternative', mustDo:['Panoramic Western Ghats cloud views'], tips:['Narrow hill approach; no major shops nearby'] },
+      { id:'p_ammachi', tier:'optional', zone:'enroute', loc:'kuttikkanam', cat:'car', icon:'🏚️', name:'Ammachi Kottaram', area:'En Route • Kuttikkanam', rating:'3.8', hours:'Check caretaker', dur:35, estFee:0, infant:false, defaultDay:2, short:'Abandoned 19th-century royal retreat', mustDo:['See colonial fireplace & timber verandas'], tips:['Leech caution in fallen leaves — skip with an infant'] },
+      { id:'p_karikadu', tier:'optional', zone:'enroute', loc:'town', cat:'car', icon:'🛣️', name:'Karikadu View Point', area:'En Route • Erattupetta Rd', rating:'4.4', hours:'Open 24 hours', openMin:0, closeMin:1440, dur:20, estFee:0, infant:true, defaultDay:1, short:'Hairpin-bend valley overlook', mustDo:['View zig-zag road & grab hot tea at roadside stalls'], tips:['Steep roadside edges — hold kids tightly'] },
+      { id:'p_melaruvi', tier:'optional', zone:'enroute', loc:'kanjirappally', cat:'car', icon:'💦', name:'Melaruvi Waterfalls', area:'En Route • Kanjirappally', rating:'4.0', hours:'Open 24 hours', openMin:0, closeMin:1440, dur:30, estFee:0, infant:true, defaultDay:1, short:'Free quiet cascade & check dam', mustDo:['Short stream walk for a calm mid-drive breather'], tips:['Narrow approach road & limited parking'] },
+      { id:'p_vallyachan', tier:'optional', zone:'enroute', loc:'kanjirappally', cat:'car', icon:'⛪', name:'Aruvithura Vallyachan Mala', area:'En Route • Erattupetta', rating:'4.7', hours:'Open 24 hours', openMin:0, closeMin:1440, dur:45, estFee:0, infant:false, defaultDay:1, short:'Hilltop pilgrimage church', mustDo:['Climb maintained Way of the Cross path to hilltop church'], tips:['Good parking; best early morning or sunset'] }
+    ];
+
+    const RESTAURANTS = [
+      // MUST TRY (7)
+      { id:'walter', tier:'must', name:"Walter Duncan's Fine Dining", town:'Vagamon', group:'vagamon', tags:['vagamon','must'], rating:'4.8', hours:'7:30 AM – 9:30 PM', openMin:450, closeMin:1290, phone:'', short:'Top ambience, hill views & great for babies/elders', mustOrder:['Meen Vettila Kanthari Perattu','Paal Konju','Beef Vazhalailai Polichadhu','Mutton Sukka','Kerala Biriyani'], tips:['Inside Palette Hill View Resort; closes 9:30 PM — arrive by ~7 PM for Christmas Eve dinner'] },
+      { id:'calicut', tier:'must', name:'Calicut Resto Restaurant', town:'Vagamon', group:'vagamon', tags:['vagamon','must'], rating:'4.4', hours:'7:00 AM – 11:00 PM', openMin:420, closeMin:1380, phone:'09005800594', short:'Malabar biriyani, grill & easy parking', mustOrder:['Malabar Chicken Biriyani','Alfaham','Porotta & Beef'], tips:['Easy parking right on Pullikkanam–Elappara Rd; open till 11 PM'] },
+      { id:'greenhouse', tier:'must', name:'Green House Restaurant', town:'Vagamon', group:'vagamon', tags:['vagamon','veg','must'], rating:'4.4', hours:'Reserve ahead', openMin:480, closeMin:1320, phone:'09745606581', short:'Chattichoru, subtle-spice curries & kids play area', mustOrder:['Chattichoru','Subtle-spice veg & non-veg curries'], tips:['Call ahead to reserve! Narrow ~600m final approach road'] },
+      { id:'javees', tier:'must', name:'Javees Cinema Restaurant', town:'Punalur', group:'breakfast', tags:['breakfast','return','must'], rating:'4.7', hours:'8:00 AM – 11:00 PM', openMin:480, closeMin:1380, phone:'08943482255', short:'Cinema-themed dining with ample parking', mustOrder:['Chicken Kothu Porotta','Appam','Peri Peri Alfaham'], tips:['Opens 8:00 AM — ideal for 6:30 AM departure from TVM; ample parking'] },
+      { id:'kaymas', tier:'must', name:'Kaymas Restaurant', town:'Punalur', group:'return', tags:['return','must'], rating:'4.7', hours:'11:00 AM – 11:00 PM', openMin:660, closeMin:1380, phone:'06282155371', short:'Famous Khajanavile Porotta & Dum Biriyani', mustOrder:['Khajanavile Porotta','Beef / Thalassery Dum Biriyani','Mandhi'], tips:['Peak crowds; tight parking in Punalur town'] },
+      { id:'naira', tier:'must', name:'Naira Restaurant', town:'Elappara', group:'midway', tags:['midway','must'], rating:'4.7', hours:'10:00 AM – 10:00 PM', openMin:600, closeMin:1320, phone:'08075029856', short:'Best authentic Kerala lunch on Kuttikkanam Rd', mustOrder:['Chattichoru','Fish Curry Meal','Porotta + Beef Roast'], tips:['Great Day 2 lunch/snack halt on Vagamon–Kuttikkanam route'] },
+      { id:'aariyas', tier:'must', name:'Aariyas Pure Veg', town:'Ayoor', group:'breakfast', tags:['breakfast','return','veg','must'], rating:'4.3', hours:'6:30 AM – 10:30 PM', openMin:390, closeMin:1350, phone:'09629502307', short:'Best early pure-veg breakfast on MC Road', mustOrder:['Dosa & Idli','Hot Filter Coffee','Pure-Veg Tiffin'], tips:['Opens 6:30 AM — perfect if departing 5:30–6:00 AM'] },
+
+      // OPTIONAL (20)
+      { id:'lemonleaf', tier:'optional', name:'The LemonLeaf Fine-dine', town:'Punalur', group:'breakfast', tags:['breakfast','return'], rating:'4.0', hours:'8:00 AM – 11:00 PM', openMin:480, closeMin:1380, phone:'09072774449', short:'Clean multi-cuisine family dining', mustOrder:['Multi-cuisine breakfast & family dinners'], tips:['Inside D Mall, Chemmanthoor'] },
+      { id:'saravana', tier:'optional', name:'Hotel Saravana Bhavan', town:'Punalur', group:'breakfast', tags:['breakfast','veg'], rating:'3.8', hours:'7:00 AM – 10:00 PM', openMin:420, closeMin:1320, phone:'08301039107', short:'Pure-veg highway stop', mustOrder:['Pure-veg South Indian breakfast'], tips:['Opens 7 AM on NH 744'] },
+      { id:'southcafe', tier:'optional', name:'South Cafe Restaurant', town:'Piravanthur', group:'breakfast', tags:['breakfast'], rating:'4.3', hours:'7:00 AM – 11:30 PM', openMin:420, closeMin:1410, phone:'09826174606', short:'Early-opening stop past Punalur', mustOrder:['Early breakfast & coffee'], tips:['Handy if bypassing Punalur town'] },
+      { id:'ich', tier:'optional', name:'Indian Coffee House', town:'Kottarakkara', group:'breakfast', tags:['breakfast','cafe'], rating:'3.8', hours:'7:00 AM – 10:00 PM', openMin:420, closeMin:1320, phone:'09072576971', short:'Classic MC Road quick travel stop', mustOrder:['Cutlet, Omelette, Masala Dosa & Coffee'], tips:['Quick service on MC Road'] },
+      { id:'kottaram', tier:'optional', name:'Kottaram Family Restaurant', town:'Kanjirappally', group:'midway', tags:['midway'], rating:'4.0', hours:'7:30 AM – 9:00 PM', openMin:450, closeMin:1260, phone:'04828202991', short:'Established highway family halt', mustOrder:['Coffee, snacks & Kerala meals'], tips:['Easy mid-way break before the climb'] },
+      { id:'fargozi', tier:'optional', name:'Cafe Fargozi', town:'Kanjirappally', group:'midway', tags:['midway','cafe'], rating:'4.4', hours:'12:00 PM – 10:00 PM', openMin:720, closeMin:1320, phone:'07276727699', short:'Modern café & casual dining', mustOrder:['Café plates, grills & drinks'], tips:['Opens noon on NH 183'] },
+      { id:'ikcal', tier:'optional', name:'Ikcal Restaurant', town:'Kanjirappally', group:'midway', tags:['midway'], rating:'4.3', hours:'9:30 AM – 10:00 PM', openMin:570, closeMin:1320, phone:'09747499555', short:'Popular group dining', mustOrder:['Family meals & tea'], tips:['Good mid-morning stop from 9:30 AM'] },
+      { id:'cocoon', tier:'optional', name:'Cafe Cocoon', town:'Kanjirappally', group:'midway', tags:['midway','cafe'], rating:'4.2', hours:'12:00 PM – 10:45 PM', openMin:720, closeMin:1365, phone:'09544389174', short:'Cozy varied-menu café', mustOrder:['Snacks, burgers & café meals'], tips:['Along NH 183'] },
+      { id:'ajwaa', tier:'optional', name:'Ajwaa Resto Cafe', town:'Mundakayam', group:'midway', tags:['midway','cafe'], rating:'4.5', hours:'4:30 AM – 12:00 AM', openMin:270, closeMin:1440, phone:'09744521857', short:'Open very early & late night', mustOrder:['Tea, coffee & quick bites'], tips:['Reliable backup at odd hours'] },
+      { id:'keralahotel', tier:'optional', name:'Kerala Hotel & Residency', town:'Mundakayam', group:'midway', tags:['midway'], rating:'4.4', hours:'8:00 AM – 10:30 PM', openMin:480, closeMin:1350, phone:'', short:'Solid highway stop for Kerala meals', mustOrder:['Kerala meals, biriyani & Chinese'], tips:['Right on Kottayam–Kumily highway'] },
+      { id:'greendine', tier:'optional', name:'Green Dine Resto', town:'Mundakayam', group:'midway', tags:['midway'], rating:'4.1', hours:'8:00 AM – 10:00 PM', openMin:480, closeMin:1320, phone:'08281186288', short:'Edakkunnam highway dining stop', mustOrder:['Kerala meals & family plates'], tips:['Before climbing to Kuttikkanam'] },
+      { id:'elam', tier:'optional', name:'Elam Restaurant', town:'Kuttikkanam', group:'midway', tags:['midway'], rating:'4.7', hours:'12–3 PM & 7–10 PM', openMin:720, closeMin:1320, phone:'09072191920', short:'Misty-hill fine dining', mustOrder:['Seasonal sit-down lunch/dinner'], tips:['Split lunch & dinner hours'] },
+      { id:'sabrika', tier:'optional', name:'SABRIKA Café', town:'Kuttikkanam', group:'midway', tags:['midway','cafe'], rating:'4.8', hours:'9:00 AM – 9:00 PM', openMin:540, closeMin:1260, phone:'', short:'Cozy hillside coffee break', mustOrder:['Hot coffee & evening snacks'], tips:['Great Day 2 afternoon breather'] },
+      { id:'travans', tier:'optional', name:'Travans Coffee Point', town:'Kuttikkanam', group:'midway', tags:['midway','cafe'], rating:'4.6', hours:'10:00 AM – 9:00 PM', openMin:600, closeMin:1260, phone:'', short:'Popular highway coffee stop', mustOrder:['Coffee, tea & quick snacks'], tips:['Easy pull-in on NH 183'] },
+      { id:'theeyila', tier:'optional', name:'Theeyila', town:'Kuttikkanam', group:'midway', tags:['midway','cafe'], rating:'4.2', hours:'7:00 AM – 10:00 PM', openMin:420, closeMin:1320, phone:'', short:'Well-known tea hub', mustOrder:['Estate tea & quick bites'], tips:['Open early till late'] },
+      { id:'chayakada', tier:'optional', name:'Chaya Kada Bethel Tea', town:'Kuttikkanam', group:'midway', tags:['midway','cafe'], rating:'4.0', hours:'9:00 AM – 9:00 PM', openMin:540, closeMin:1260, phone:'', short:'Estate tea stall with mountain views', mustOrder:['Hot estate tea & hill snacks'], tips:['Short rough estate access road'] },
+      { id:'chinnus', tier:'optional', name:'Chinnus Hotel', town:'Vagamon', group:'vagamon', tags:['vagamon'], rating:'4.1', hours:'7:00 AM – 10:00 PM', openMin:420, closeMin:1320, phone:'', short:'Budget Kerala meals in town', mustOrder:['Everyday Kerala meals & breakfast'], tips:['Near police station on Elappara Rd'] },
+      { id:'village', tier:'optional', name:'Village Kitchen', town:'Punalur', group:'return', tags:['return'], rating:'4.4', hours:'11:00 AM – 10:00 PM', openMin:660, closeMin:1320, phone:'04752982388', short:'Homestyle Kerala dinner', mustOrder:['Homestyle Kerala curries & evening meal'], tips:['Relaxed alternative if Kaymas is packed'] },
+      { id:'happico', tier:'optional', name:'Happico by Vazhiyorakkada', town:'Karettu', group:'return', tags:['return'], rating:'4.5', hours:'11:30 AM – 11:00 PM', openMin:690, closeMin:1380, phone:'07561001223', short:'Highway family favorite approaching TVM', mustOrder:['Kerala family dinner & snacks'], tips:['~45–60 min before home'] },
+      { id:'nellanadu', tier:'optional', name:'Taste of Nellanadu', town:'Venjaramoodu', group:'return', tags:['return'], rating:'4.5', hours:'11:00 AM – 11:00 PM', openMin:660, closeMin:1380, phone:'09447033555', short:'Last dinner stop ~25–30 min from home', mustOrder:['Traditional Kerala dinner plates'], tips:['Open till 11 PM on MC Road'] }
+    ];
+
+    const SHOPS = [
+      // MUST BUY (6)
+      { id:'adona', tier:'must', name:'Adona Tea And Spices', town:'Vagamon', loc:'town', group:'vagamon', rating:'4.9', hours:'8:00 AM – 9:00 PM', openMin:480, closeMin:1260, phone:'08848972219', short:'Tea tasting, dry-fruit & white chocolates, spices', buyItems:['Tea blends with tasting','Dry-fruit & white chocolates','Local Kerala spices'], tips:['Right on Pullikkanam–Elappara Rd'] },
+      { id:'haira', tier:'must', name:'Haira Tea & Spices', town:'Vagamon', loc:'town', group:'vagamon', rating:'4.8', hours:'8:00 AM – 9:00 PM', openMin:480, closeMin:1260, phone:'07034772275', short:'Homemade soft chocolates, teas & sweets', buyItems:['Homemade soft chocolates','Tea varieties','Fresh sweets & spices'], tips:['Praised for fresh chocolates & fair pricing'] },
+      { id:'ecoshop', tier:'must', name:'KFDC Eco Shop at Hill Garden', town:'Kolahalamedu', loc:'garden', group:'vagamon', rating:'3.9', hours:'8:00 AM – 6:00 PM', openMin:480, closeMin:1080, phone:'08289821405', short:'Official forest store inside Orchidarium', buyItems:['Cardamom, pepper & coffee','Wild honey','Sandal oil & powder','Orchid plants'], tips:['Combines directly with your Day 2 Hill Garden walk'] },
+      { id:'stmichaels', tier:'must', name:"St.Michael's Spices", town:'Elappara', loc:'kuttikkanam', group:'elappara', rating:'4.9', hours:'9:00 AM – 8:30 PM', openMin:540, closeMin:1230, phone:'06282263909', short:'Fresh whole spices & dry fruits', buyItems:['Fresh whole Kerala spices','Dry fruits'], tips:['Friendly no-pressure guidance & fair prices'] },
+      { id:'sherins', tier:'must', name:"Sherin's Store", town:'36th Mile Peruvanthanam', loc:'mundakayam', group:'elappara', rating:'4.9', hours:'7:00 AM – 10:00 PM', openMin:420, closeMin:1320, phone:'09995719752', short:'Local pineapple, jackfruit, tapioca & bananas', buyItems:['Local pineapple & jackfruit','Tapioca & banana varieties','Tender coconut'], tips:['Awesome farm-produce stop on the descent home'] },
+      { id:'imperial_hj', tier:'must', name:'Imperial Bakers (Hospital Jct)', town:'Punalur', loc:'punalur', group:'route', rating:'4.1', hours:'8:00 AM – 9:00 PM', openMin:480, closeMin:1260, phone:'09847494166', short:'Banana chips, halwa, fruit cake & puffs', buyItems:['Banana chips & Kerala halwa','Fruit cake & fresh puffs'], tips:['Right on NH 744 for easy takeaway'] },
+
+      // OPTIONAL (16)
+      { id:'anutea', tier:'optional', name:'ANU TEA & SPICES', town:'Vagamon', loc:'town', group:'vagamon', rating:'4.5', hours:'9:00 AM – 8:00 PM', openMin:540, closeMin:1200, phone:'', short:'Tea & local spices', buyItems:['Tea & spices'], tips:['Pullikkanam–Elappara Rd backup'] },
+      { id:'pulari', tier:'optional', name:'Pulari Tea & Spices', town:'Vagamon', loc:'town', group:'vagamon', rating:'5.0', hours:'8:00 AM – 8:00 PM', openMin:480, closeMin:1200, phone:'', short:'Quick tea & spices stop', buyItems:['Tea & spices'], tips:['Along Pullikkanam–Elappara Rd'] },
+      { id:'teaoutlet', tier:'optional', name:'vagamon Tea Outlet', town:'Kolahalamedu', loc:'pine', group:'vagamon', rating:'5.0', hours:'9:00 AM – 6:00 PM', openMin:540, closeMin:1080, phone:'', short:'Chocolates & tea near Pine Forest', buyItems:['Chocolates & tea'], tips:['Handy right after Pine Forest'] },
+      { id:'chocofac', tier:'optional', name:'Chocolate Factory Vagamon', town:'Vagamon', loc:'town', group:'vagamon', rating:'3.7', hours:'8:30 AM – 10:00 PM', openMin:510, closeMin:1320, phone:'', short:'Retail chocolate store', buyItems:['Assorted retail chocolates'], tips:['Retail shop (not a live factory tour)'] },
+      { id:'stmarys', tier:'optional', name:"St Mary's Spices", town:'Elappara', loc:'kuttikkanam', group:'elappara', rating:'4.7', hours:'8:00 AM – 9:30 PM', openMin:480, closeMin:1290, phone:'', short:'Masala tea & whole spices', buyItems:['Tea, masala tea & spices'], tips:['Kuttikkanam Main Rd, Elappara'] },
+      { id:'greeshmam', tier:'optional', name:'Greeshmam tea & spices', town:'Pambanar', loc:'kuttikkanam', group:'elappara', rating:'4.5', hours:'Open 24 hours', openMin:0, closeMin:1440, phone:'', short:'24-hr spice shop on NH 183', buyItems:['Kerala spices & tea'], tips:['Open even on late-night return drives'] },
+      { id:'bcafe', tier:'optional', name:'B CAFE & SPICES', town:'Peermade', loc:'kuttikkanam', group:'elappara', rating:'5.0', hours:'9:00 AM – 10:30 PM', openMin:540, closeMin:1350, phone:'', short:'Spices + quick coffee', buyItems:['Spices & refreshments'], tips:['Check Thursday hours locally'] },
+      { id:'emmanuel', tier:'optional', name:'EMMANUEL TEA & SPICES', town:'Elappara', loc:'kuttikkanam', group:'elappara', rating:'4.7', hours:'Check locally', openMin:540, closeMin:1200, phone:'', short:'Local tea & spices', buyItems:['Tea & spices'], tips:['Along Kuttikkanam Rd'] },
+      { id:'tass', tier:'optional', name:'TASS BAKERY', town:'Kanjirappally', loc:'kanjirappally', group:'route', rating:'4.8', hours:'9:00 AM – 10:00 PM', openMin:540, closeMin:1320, phone:'', short:'Pastries, breads & ample parking', buyItems:['Breads, pastries & tiramisu'], tips:['Kottayam–Kumily Rd'] },
+      { id:'ovendays', tier:'optional', name:'OvenDays Homemade Cakes', town:'Kanjirappally', loc:'kanjirappally', group:'route', rating:'4.9', hours:'7:00 AM – 10:30 PM', openMin:420, closeMin:1350, phone:'', short:'Christmas & homemade cakes', buyItems:['Homemade celebration/plum cakes'], tips:['Call ahead on Dec 24'] },
+      { id:'bakemyday', tier:'optional', name:'Bake My Day by Leena', town:'Kanjirappally', loc:'kanjirappally', group:'route', rating:'5.0', hours:'Open 24 hours', openMin:0, closeMin:1440, phone:'', short:'Homemade cakes & treats', buyItems:['Custom homemade cakes'], tips:['Call ahead for custom orders'] },
+      { id:'caketreats', tier:'optional', name:'Cake Treats', town:'Kanjirappally', loc:'kanjirappally', group:'route', rating:'5.0', hours:'6:00 AM – 10:00 PM', openMin:360, closeMin:1320, phone:'', short:'Early-open cake shop', buyItems:['Cakes & bakes'], tips:['Opens early at 6:00 AM'] },
+      { id:'keralachips', tier:'optional', name:"KERALA STORE & CHIP'S &HALWA", town:'Punalur', loc:'punalur', group:'route', rating:'4.3', hours:'Open 24 hours', openMin:0, closeMin:1440, phone:'', short:'24-hr chips & halwa stop', buyItems:['Banana chips & halwa'], tips:['Open 24/7 at TB Junction'] },
+      { id:'arsu', tier:'optional', name:'Arsu Cake Studio', town:'Punalur', loc:'punalur', group:'route', rating:'4.8', hours:'9:00 AM – 10:00 PM', openMin:540, closeMin:1320, phone:'', short:'Top pastry studio in Punalur', buyItems:['Pastries, Christmas cakes & snacks'], tips:['Main Rd, Punalur'] },
+      { id:'imperial_ch', tier:'optional', name:'Imperial Bakers (Chemmanthoor)', town:'Punalur', loc:'punalur', group:'route', rating:'4.1', hours:'8:30 AM – 9:30 PM', openMin:510, closeMin:1290, phone:'', short:'Chemmanthoor bakery branch', buyItems:['Pastries & fresh puffs'], tips:['Open till 9:30 PM'] },
+      { id:'edesia', tier:'optional', name:'Edesia Bakers Traders', town:'Punalur', loc:'punalur', group:'route', rating:'5.0', hours:'9:00 AM – 9:00 PM', openMin:540, closeMin:1260, phone:'', short:'Puffs, sandwiches & shakes', buyItems:['Quick snacks & shakes'], tips:['Opp. Municipal Stadium'] }
+    ];
+
+    const JEEP_PACKAGES = [
+      { id:'uluppuni_sunrise', title:'Uluppuni Sunrise Off-Road Safari', badge:'🔥 Best Value', price:2000, label:'/ jeep (3 hrs)', day:'Day 2, 5:30 AM', bullets:['Direct Priyas Villa pickup','Top Station sunrise + clouds','Kottamala & Kaithapathal View Points','5.5 km Granite Tunnel + Waterfall'], note:'Seats up to 7 in 1 jeep (~₹2,000 total, not per person).' },
+      { id:'uluppuni_sunset', title:'Uluppuni Sunset Off-Road Safari', badge:'🌅 Sleep-In Alt', price:2000, label:'/ jeep (3 hrs)', day:'Day 1, ~3:45 PM', bullets:['Same Uluppuni off-road loop','No 5:30 AM wake-up call w/ baby!','Sets Day 2 breakfast to 8:30 AM'], note:'Great choice if the baby sleeps late.' },
+      { id:'illikkal', title:'Illikkal Kallu & Marmala Falls', badge:'⛰️ Tougher', price:4000, label:'/ jeep (4 hrs)', day:'Day 2 morning', bullets:['Illikkal Kallu peak','Marmala Waterfalls + 2 km hike'], note:'Steeper & longer — usually skip on 1-night infant trip.' },
+      { id:'none', title:'No Jeep Safari (Car Only)', badge:'🚗 Relaxed', price:0, label:'₹0 extra', day:'Skips off-road', bullets:['Paved-road sights only','Zero bumpy off-road ride'], note:'Best if you prefer maximum comfort.' }
+    ];
+
+    const JEEP_OPS = [
+      { name:'Annmariya Jeep Safari Vagamon', rating:'4.9', meta:'Society Kavala, Pullikkanam–Elappara Rd', phone:'09188675857' },
+      { name:'Brothers Holidays Offroad Jeep Safari', rating:'4.9', meta:'Old Market, Vagamon', phone:'09496084203' },
+      { name:'Vagamon Off Road & Sightseeing Safari', rating:'4.9', meta:'Pine Valley Rd, Vedikuzhi', phone:'07306284524' }
+    ];
+
+    const DRIVE_MAP = {
+      tvm: { punalur:96, kanjirappally:210, town:305, villa:320 },
+      punalur: { kanjirappally:127, mundakayam:120, kuttikkanam:160, ayoor:38, tvm:96 },
+      kanjirappally: { mundakayam:22, town:78, kuttikkanam:70, villa:96, punalur:127, ayoor:160, tvm:210 },
+      mundakayam: { kuttikkanam:55, town:70, villa:85, punalur:120, kanjirappally:22 },
+      kuttikkanam: { parunthumpara:30, town:50, villa:65, garden:45, punalur:135, ayoor:209, tvm:255 },
+      parunthumpara: { kuttikkanam:30, punalur:155, ayoor:209, tvm:270 },
+      town: { villa:20, pine:15, meadows:12, garden:18, lake:12, park:18, flower:18, thangalpara:18, kurishumala:20, murugan:15, kuttikkanam:50, kanjirappally:78, mundakayam:70, dairy:22 },
+      villa: { town:20, pine:33, meadows:23, garden:34, lake:28, park:34, flower:34, thangalpara:32, kurishumala:30, murugan:26, kuttikkanam:65, parunthumpara:78, dairy:30 },
+      pine: { meadows:8, garden:7, park:7, flower:7, town:15, villa:33, lake:12, thangalpara:15, kuttikkanam:48 },
+      meadows: { pine:8, garden:12, park:12, flower:12, town:12, villa:23, lake:10, thangalpara:15, kuttikkanam:50 },
+      garden: { park:5, flower:5, pine:7, meadows:12, town:18, villa:34, lake:15, kuttikkanam:45, parunthumpara:60 },
+      park: { garden:5, flower:3, pine:7, meadows:12, town:18, villa:34, lake:15, kuttikkanam:45 },
+      flower: { park:3, garden:5, pine:7, meadows:12, town:18, villa:34, kuttikkanam:45 },
+      lake: { town:12, meadows:10, pine:12, garden:15, villa:28, kuttikkanam:52 },
+      thangalpara: { town:18, villa:32, pine:15, meadows:15, kurishumala:18, murugan:12 },
+      kurishumala: { town:20, villa:30, thangalpara:18, murugan:18, dairy:10 },
+      murugan: { town:15, villa:26, thangalpara:12, kurishumala:18 },
+      dairy: { kurishumala:10, town:22, villa:30 },
+      ayoor: { tvm:72 }
+    };
+
+    function getDriveMin(a, b, fb) {
+      if (!a || !b) return fb || 15;
+      if (a === b) return 5;
+      if (DRIVE_MAP[a] && DRIVE_MAP[a][b] !== undefined) return DRIVE_MAP[a][b];
+      if (DRIVE_MAP[b] && DRIVE_MAP[b][a] !== undefined) return DRIVE_MAP[b][a];
+      return fb || 20;
+    }
+
+    function defaultStops() {
+      return [
+        // Day 1 (Thu, Dec 24)
+        { id:'d1_breakfast', day:1, order:1, loc:'punalur', category:'food', icon:'🍳', name:'Breakfast Break (Highway)', sub:'Tap to choose restaurant', durationMin:45, defaultTravelMin:96, status:'must', mealSlot:'d1_breakfast' },
+        { id:'d1_coffee', day:1, order:2, loc:'kanjirappally', category:'food', icon:'☕', name:'Mid-Way Tea & Baby Stretch', sub:'Fill fuel tank here!', durationMin:25, defaultTravelMin:127, status:'optional_on', mealSlot:'d1_coffee' },
+        { id:'d1_lunch', day:1, order:3, loc:'town', category:'food', icon:'🍽️', name:'Lunch Stop (Vagamon)', sub:'Relax before 2 PM check-in', durationMin:50, defaultTravelMin:78, status:'must', mealSlot:'d1_lunch' },
+        { id:'d1_checkin', day:1, order:4, loc:'villa', category:'stay', icon:'🏨', name:'Priyas Villa Check-In & Rest', sub:'#PVV0000886 • Check-in 2:00 PM', durationMin:50, defaultTravelMin:20, status:'must', fixedKind:'checkin', refType:'stay' },
+        { id:'d1_pine', day:1, order:5, loc:'pine', category:'car', icon:'🌲', name:'Pine Forest Vagamon', sub:'Tall British-era pines', durationMin:45, defaultTravelMin:33, status:'must', refType:'place', refId:'p_pine' },
+        { id:'d1_meadows', day:1, order:6, loc:'meadows', category:'car', icon:'🌅', name:'Vagamon Meadows (Golden Hour)', sub:'Rolling hills & sunset mist', durationMin:60, defaultTravelMin:8, status:'must', refType:'place', refId:'p_meadows' },
+        { id:'d1_shop', day:1, order:7, loc:'town', category:'shop', icon:'🛍️', name:'Shop: Adona Tea & Spices', sub:'Tea blends, chocolates & spices', durationMin:30, defaultTravelMin:12, status:'optional_on', refType:'shop', refId:'adona' },
+        { id:'d1_dinner', day:1, order:8, loc:'town', category:'food', icon:'🎄', name:'Christmas Eve Dinner', sub:'Tap to see must-order dishes', durationMin:75, defaultTravelMin:5, status:'must', mealSlot:'d1_dinner' },
+        { id:'d1_returnvilla', day:1, order:9, loc:'villa', category:'stay', icon:'🌙', name:'Return to Priyas Villa', sub:'Night stay & optional campfire', durationMin:0, defaultTravelMin:22, status:'must', refType:'stay' },
+        // Standby defaults Day 1
+        { id:'d1_panchalimedu', day:1, order:10, loc:'kuttikkanam', category:'car', icon:'⛰️', name:'Panchalimedu View Point', sub:'En route scenic ridge', durationMin:55, defaultTravelMin:70, status:'optional_off', refType:'place', refId:'p_panchalimedu' },
+        { id:'d1_flower', day:1, order:11, loc:'flower', category:'car', icon:'✨', name:'Vagamon Flower Garden', sub:'Evening blooms & light show', durationMin:55, defaultTravelMin:12, status:'optional_off', refType:'place', refId:'p_flower' },
+
+        // Day 2 (Fri, Dec 25)
+        { id:'d2_jeep', day:2, order:1, loc:'villa', category:'jeep', icon:'🚙', name:'4x4 Uluppuni Off-Road Jeep Safari', sub:'Top Station, Kottamala, Tunnel & Falls', durationMin:180, defaultTravelMin:0, status:'must', part:'morning', refType:'place', refId:'p_uluppuni' },
+        { id:'d2_breakfast', day:2, order:2, loc:'villa', category:'food', icon:'🍳', name:'Complimentary Breakfast (CP)', sub:'Priyas Villa (included)', durationMin:55, defaultTravelMin:0, status:'must', part:'morning', refType:'stay' },
+        { id:'d2_checkout', day:2, order:3, loc:'villa', category:'stay', icon:'🧳', name:'Packing & Check-Out', sub:'Official check-out: 11:00 AM', durationMin:0, defaultTravelMin:0, status:'must', part:'post_anchor', refType:'stay' },
+        { id:'d2_garden', day:2, order:4, loc:'garden', category:'car', icon:'🌺', name:'Vagamon Hill Garden + KFDC Eco Shop', sub:'Best w/ infant + forest shop', durationMin:60, defaultTravelMin:34, status:'must', refType:'place', refId:'p_hillgarden' },
+        { id:'d2_lunch', day:2, order:5, loc:'town', category:'food', icon:'🍽️', name:'Christmas Day Lunch', sub:'Try a spot you skipped Day 1', durationMin:60, defaultTravelMin:18, status:'must', mealSlot:'d2_lunch' },
+        { id:'d2_spice_route', day:2, order:6, loc:'kuttikkanam', category:'shop', icon:'🌿', name:"Shop: St.Michael's Spices", sub:'Elappara • fresh cardamom & pepper', durationMin:25, defaultTravelMin:35, status:'optional_on', refType:'shop', refId:'stmichaels' },
+        { id:'d2_valanjanganam', day:2, order:7, loc:'kuttikkanam', category:'car', icon:'💧', name:'Valanjanganam Water Falls', sub:'Easy roadside waterfall + tea', durationMin:20, defaultTravelMin:15, status:'must', refType:'place', refId:'p_valanjanganam' },
+        { id:'d2_tea', day:2, order:8, loc:'kuttikkanam', category:'food', icon:'☕', name:'Evening Tea & Snacks', sub:'Kuttikkanam / Elappara', durationMin:30, defaultTravelMin:10, status:'must', mealSlot:'d2_tea' },
+        { id:'d2_dinner', day:2, order:9, loc:'punalur', category:'food', icon:'🌙', name:'Return Dinner Stop', sub:'Punalur / Ayoor / Karettu', durationMin:50, defaultTravelMin:135, status:'must', mealSlot:'d2_dinner' },
+        { id:'d2_home', day:2, order:10, loc:'tvm', category:'car', icon:'🏡', name:'Arrive Kudappanakunnu, TVM', sub:'Trip complete!', durationMin:0, defaultTravelMin:96, status:'must' },
+        // Standby defaults Day 2
+        { id:'d2_tealake', day:2, order:11, loc:'lake', category:'car', icon:'🚣', name:'Vagamon Tea Lake Boating', sub:'Cash only! No UPI', durationMin:45, defaultTravelMin:15, status:'optional_off', refType:'place', refId:'p_tealake' },
+        { id:'d2_glass', day:2, order:12, loc:'park', category:'car', icon:'🌉', name:'Vagamon Glass Bridge', sub:'Recheck reopen status locally', durationMin:45, defaultTravelMin:3, status:'optional_off', refType:'place', refId:'p_glass' },
+        { id:'d2_parunthumpara', day:2, order:13, loc:'parunthumpara', category:'car', icon:'🦅', name:'Parunthumpara View Point', sub:'Sunset detour (+~1 hr)', durationMin:45, defaultTravelMin:30, status:'optional_off', refType:'place', refId:'p_parunthumpara' },
+        { id:'d2_sherins', day:2, order:14, loc:'mundakayam', category:'shop', icon:'🍍', name:"Shop: Sherin's Store", sub:'Farm produce (Peruvanthanam)', durationMin:20, defaultTravelMin:25, status:'optional_off', refType:'shop', refId:'sherins' },
+        { id:'d2_chips', day:2, order:15, loc:'punalur', category:'shop', icon:'🍌', name:'Shop: Imperial Bakers (Chips & Halwa)', sub:'NH 744 Punalur takeaway', durationMin:15, defaultTravelMin:120, status:'optional_off', refType:'shop', refId:'imperial_hj' }
+      ];
+    }
+
+    const MEAL_OPTIONS = {
+      d1_breakfast: ['javees','aariyas','lemonleaf','saravana','southcafe','ich'],
+      d1_coffee: ['kottaram','fargozi','ikcal','cocoon','ajwaa','keralahotel','greendine'],
+      d1_lunch: ['calicut','walter','greenhouse','chinnus','elam'],
+      d1_dinner: ['walter','calicut','greenhouse','chinnus'],
+      d2_lunch: ['greenhouse','walter','calicut','naira','chinnus'],
+      d2_tea: ['sabrika','travans','theeyila','naira','chayakada'],
+      d2_dinner: ['kaymas','javees','village','lemonleaf','aariyas','happico','nellanadu']
+    };
+
+    const PREP_ITEMS = [
+      { k:'id', txt:'Valid government photo IDs (mandatory for all 5 adults)' },
+      { k:'pay', txt:'₹2,360.00 balance payment for Priyas Villa (cash / UPI)' },
+      { k:'cash', txt:'Extra CASH handy (Tea Lake Boating & parking stalls are cash-only!)' },
+      { k:'jeep', txt:'Confirm 4x4 Jeep Safari pickup time & price' },
+      { k:'res', txt:'Reserve table at Green House / Walter Duncan’s (Xmas rush)' },
+      { k:'villa', txt:'Call caretaker (+91 95396 90660) for steep road / campfire / early check-in' },
+      { k:'carrier', txt:'Baby carrier / sling (Pine Forest & Meadows not stroller-friendly)' },
+      { k:'warm', txt:'Infant warm jacket, cap, socks & blanket' },
+      { k:'water', txt:'Boiled water, thermos flask, baby food & diapers' },
+      { k:'med', txt:'Motion-sickness medicine & basic first-aid kit' },
+      { k:'shoes', txt:'Grippy shoes (pine needles, off-road rocks & wet tunnel)' },
+      { k:'fuel', txt:'Full fuel tank before leaving Kanjirappally or Mundakayam' }
+    ];
+
+    const SHOP_BAG = [
+      { k:'cardamom', txt:'Fresh Green Cardamom (KFDC Eco Shop / St.Michael’s)' },
+      { k:'pepper', txt:'Black Pepper (KFDC Eco Shop / Elappara)' },
+      { k:'tea', txt:'Vagamon Estate Tea & Masala Tea (Adona / Haira / St Mary’s)' },
+      { k:'choco', txt:'Homemade Dry-Fruit & White Chocolates (Adona / Haira)' },
+      { k:'honey', txt:'Wild Forest Honey (KFDC Eco Shop)' },
+      { k:'coffee', txt:'Local Roasted Coffee Powder (KFDC Eco Shop)' },
+      { k:'sandal', txt:'Sandal Oil / Powder / Red Sandal (KFDC Eco Shop)' },
+      { k:'orchid', txt:'Orchid Plants or Flower Seeds (Hill Garden)' },
+      { k:'produce', txt:'Farm Pineapple, Jackfruit & Bananas (Sherin’s Store)' },
+      { k:'chips', txt:'Fresh Banana Chips & Halwa (Imperial Bakers / Kerala Store)' },
+      { k:'cake', txt:'Christmas Cake / Pastries (Arsu / OvenDays / TASS)' }
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage + Embedded State Comparison)
+    // =========================================================================
+    const STORE_KEY = 'vagamon_studio_v8';
+    let lastRemovedBackup = null;
+
+    function freshState() {
+      return {
+        savedAt: Date.now(),
+        activeTab: 'planner',
+        activeDay: 1,
+        viewMode: 'cards',
+        d1Depart: '06:30',
+        d2Safari: '05:30',
+        d2Leave: '11:00',
+        bufferPct: 15,
+        holdCheckin: true,
+        jeepPkg: 'uluppuni_sunrise',
+        selectedMeals: {
+          d1_breakfast: 'javees',
+          d1_coffee: 'kottaram',
+          d1_lunch: 'calicut',
+          d1_dinner: 'walter',
+          d2_lunch: 'greenhouse',
+          d2_tea: 'sabrika',
+          d2_dinner: 'kaymas'
+        },
+        stops: defaultStops(),
+        checklist: {},
+        shopBag: {},
+        placeFilter: 'all', placeSearch: '',
+        foodFilter: 'all', foodSearch: '',
+        shopFilter: 'all', shopSearch: ''
+      };
+    }
+
+    function readEmbeddedState() {
+      try {
+        const el = document.getElementById('saved-trip-state');
+        if (!el) return null;
+        const txt = (el.textContent || '').trim();
+        if (!txt || txt === '{}') return null;
+        const obj = JSON.parse(txt);
+        return (obj && typeof obj === 'object' && Array.isArray(obj.stops)) ? obj : null;
+      } catch (e) { return null; }
+    }
+
+    function loadState() {
+      const emb = readEmbeddedState();
+      let loc = null;
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) loc = JSON.parse(raw);
+      } catch (e) {}
+      if (emb && loc) {
+        const chosen = (Number(emb.savedAt || 0) >= Number(loc.savedAt || 0)) ? emb : loc;
+        return Object.assign(freshState(), chosen);
+      }
+      if (loc) return Object.assign(freshState(), loc);
+      if (emb) return Object.assign(freshState(), emb);
+      return freshState();
+    }
+
+    let state = loadState();
+
+    function updateSaveBadge() {
+      const pill = document.getElementById('save-status');
+      const mstat = document.getElementById('save-modal-status');
+      const ts = state.savedAt ? new Date(state.savedAt) : new Date();
+      const tStr = ts.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      if (pill) pill.textContent = `✓ Saved ${tStr}`;
+      if (mstat) mstat.textContent = `Last saved in browser at ${tStr}`;
+    }
+
+    function saveState() {
+      state.savedAt = Date.now();
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateSaveBadge();
+    }
+
+    // Helpers
+    function toMins(hhmm) { const [h, m] = (hhmm || '06:30').split(':').map(Number); return (isNaN(h) ? 6 : h) * 60 + (isNaN(m) ? 0 : m); }
+    function round5(n) { return Math.round(n / 5) * 5; }
+    function fmtTime(t) {
+      let m = ((Math.round(t) % 1440) + 1440) % 1440;
+      const hh = Math.floor(m / 60), mm = m % 60;
+      return `${hh % 12 || 12}:${String(mm).padStart(2, '0')} ${hh >= 12 ? 'PM' : 'AM'}`;
+    }
+    function fmtDur(m) {
+      if (m <= 0) return '0m';
+      const h = Math.floor(m / 60), r = m % 60;
+      return h && r ? `${h}h ${r}m` : (h ? `${h}h` : `${r}m`);
+    }
+    function esc(s) { return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+    function toast(msg, allowUndo) {
+      const el = document.getElementById('toast');
+      if (allowUndo && lastRemovedBackup) {
+        el.innerHTML = `<span>${esc(msg)}</span><button class="toast-undo" onclick="undoRemove()">Undo</button>`;
+      } else {
+        el.textContent = msg;
+      }
+      el.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.add('hidden'), allowUndo ? 4500 : 2200);
+    }
+
+    function undoRemove() {
+      if (!lastRemovedBackup) return;
+      state.stops = lastRemovedBackup;
+      lastRemovedBackup = null;
+      saveState();
+      renderAll();
+      toast('Restored!');
+    }
+
+    function getStopPlace(s) { return s.refType === 'place' ? PLACES_CATALOG.find(p => p.id === s.refId) : null; }
+    function getStopShop(s) { return s.refType === 'shop' ? SHOPS.find(p => p.id === s.refId) : null; }
+    function getStopMeal(s) { return s.mealSlot ? RESTAURANTS.find(r => r.id === state.selectedMeals[s.mealSlot]) : null; }
+
+    function findPlanDayForRef(refType, refId) {
+      const hit = state.stops.find(s => s.refType === refType && s.refId === refId && (s.status === 'must' || s.status === 'optional_on'));
+      return hit ? hit.day : 0;
+    }
+
+    function normalizeDayOrders(day) {
+      state.stops.filter(x => x.day === day).sort((a, b) => a.order - b.order).forEach((x, i) => { x.order = i + 1; });
+    }
+
+    // =========================================================================
+    // SCHEDULE CALCULATION
+    // =========================================================================
+    function computeDaySchedule(day) {
+      const list = state.stops.filter(s => s.day === day).sort((a, b) => a.order - b.order);
+      const active = list.filter(s => s.status === 'must' || s.status === 'optional_on');
+      const optionalOff = list.filter(s => s.status === 'optional_off');
+      const skipped = list.filter(s => s.status === 'skip');
+      const mult = 1 + (Number(state.bufferPct) || 0) / 100;
+      const rows = [];
+      let totalDrive = 0, totalVisit = 0, warnCount = 0;
+
+      function getHoursForStop(s) {
+        if (s.mealSlot) {
+          const r = getStopMeal(s);
+          if (r) return { open: r.openMin, close: r.closeMin };
+        }
+        const p = getStopPlace(s);
+        if (p) return { open: p.openMin, close: p.closeMin };
+        const sh = getStopShop(s);
+        if (sh) return { open: sh.openMin, close: sh.closeMin };
+        return { open: s.openMin, close: s.closeMin };
+      }
+
+      if (day === 1) {
+        let cursor = toMins(state.d1Depart), prevLoc = 'tvm';
+        active.forEach(s => {
+          const base = s.custom ? (Number(s.defaultTravelMin) || 0) : getDriveMin(prevLoc, s.loc, s.defaultTravelMin);
+          const drv = base > 0 ? Math.max(5, round5(base * mult)) : 0;
+          let start = cursor + drv;
+          const warns = [];
+          if (s.fixedKind === 'checkin' && start < 14 * 60) {
+            if (state.holdCheckin) {
+              warns.push(`Early (${fmtTime(start)}) — held until 2:00 PM check-in`);
+              start = 14 * 60;
+            } else {
+              warns.push('Before 2:00 PM — confirm early check-in');
+            }
+          }
+          const end = start + (Number(s.durationMin) || 0);
+          const hr = getHoursForStop(s);
+          if (hr.open !== undefined && start < hr.open) warns.push(`Before open (${fmtTime(hr.open)})`);
+          if (hr.close !== undefined && start >= hr.close) warns.push(`After close (${fmtTime(hr.close)})`);
+          else if (hr.close !== undefined && end > hr.close) warns.push(`Runs past close (${fmtTime(hr.close)})`);
+          if (start >= 22 * 60 && s.category !== 'stay') warns.push('Late night stop');
+          warnCount += warns.length; totalDrive += drv; totalVisit += (Number(s.durationMin) || 0);
+          rows.push({ stop: s, travelMin: drv, start, end, warns });
+          cursor = end; if (s.loc) prevLoc = s.loc;
+        });
+      } else {
+        let mCursor = toMins(state.d2Safari), pCursor = toMins(state.d2Leave), prevLoc = 'villa';
+        active.forEach(s => {
+          const warns = [];
+          let drv = 0, start = 0, end = 0;
+          if (s.part === 'morning') {
+            start = mCursor; end = start + (Number(s.durationMin) || 0); mCursor = end;
+            if (end > pCursor) warns.push(`Overlaps check-out (${fmtTime(pCursor)})`);
+          } else if (s.part === 'post_anchor') {
+            start = pCursor; end = start + (Number(s.durationMin) || 0); prevLoc = 'villa';
+            if (mCursor > pCursor) warns.push('Morning ran past check-out');
+          } else {
+            const base = s.custom ? (Number(s.defaultTravelMin) || 0) : getDriveMin(prevLoc, s.loc, s.defaultTravelMin);
+            drv = base > 0 ? Math.max(5, round5(base * mult)) : 0;
+            start = pCursor + drv; end = start + (Number(s.durationMin) || 0); pCursor = end;
+            if (s.loc) prevLoc = s.loc;
+          }
+          const hr = getHoursForStop(s);
+          if (hr.open !== undefined && start < hr.open) warns.push(`Before open (${fmtTime(hr.open)})`);
+          if (hr.close !== undefined && start >= hr.close) warns.push(`After close (${fmtTime(hr.close)})`);
+          else if (hr.close !== undefined && end > hr.close) warns.push(`Runs past close (${fmtTime(hr.close)})`);
+          if (s.id === 'd2_home' && start > 22 * 60 + 30) warns.push(`Late return (${fmtTime(start)})`);
+          warnCount += warns.length; totalDrive += drv; totalVisit += (Number(s.durationMin) || 0);
+          rows.push({ stop: s, travelMin: drv, start, end, warns });
+        });
+      }
+      return { rows, optionalOff, skipped, totalDrive, totalVisit, warnCount };
+    }
+
+    function computeBudget() {
+      const villaBalance = 2360;
+      const pkg = JEEP_PACKAGES.find(p => p.id === state.jeepPkg) || JEEP_PACKAGES[0];
+      let tickets = 0;
+      state.stops.forEach(s => {
+        if (s.status !== 'must' && s.status !== 'optional_on') return;
+        const p = getStopPlace(s);
+        const fee = p ? (p.estFee || 0) : (s.estFeeAdult || 0);
+        tickets += fee * 5;
+      });
+      return { villaBalance, jeepCost: pkg.price, tickets, total: villaBalance + pkg.price + tickets, pkg };
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderAll() {
+      syncControls();
+      updateSaveBadge();
+      renderBudget();
+      renderPlanner();
+      renderPlacesDir();
+      renderFoodDir();
+      renderShopDir();
+      renderJeepSection();
+      renderChecklists();
+    }
+
+    function syncControls() {
+      document.getElementById('inp-d1-depart').value = state.d1Depart;
+      document.getElementById('inp-d2-safari').value = state.d2Safari;
+      document.getElementById('lbl-d2-morning').textContent = (state.jeepPkg === 'uluppuni_sunrise' || state.jeepPkg === 'illikkal') ? 'Day 2 Jeep Safari Start' : 'Day 2 Breakfast Start';
+      document.getElementById('inp-d2-leave').value = state.d2Leave;
+      document.getElementById('sel-buffer').value = String(state.bufferPct);
+      document.getElementById('chk-hold-checkin').checked = !!state.holdCheckin;
+      document.querySelectorAll('.preset-row').forEach(r => {
+        const k = r.dataset.preset;
+        r.querySelectorAll('.mini-chip').forEach(c => c.classList.toggle('active', state[k] === c.dataset.val));
+      });
+      document.querySelectorAll('.day-pill').forEach(b => b.classList.toggle('active', Number(b.dataset.day) === state.activeDay));
+      document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === state.activeTab));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.dataset.panel !== state.activeTab));
+    }
+
+    function renderBudget() {
+      const b = computeBudget();
+      document.getElementById('hero-budget').textContent = `₹${b.villaBalance.toLocaleString('en-IN')} + ${b.jeepCost ? '~₹' + b.jeepCost.toLocaleString('en-IN') + ' jeep' : 'No jeep'}`;
+      document.getElementById('budget-cards').innerHTML = `
+        <div class="mini-card"><h4>Villa Balance</h4><p>₹2,360.00</p><small>Total ₹11,760 (₹9,400 paid; ₹560 GST)</small></div>
+        <div class="mini-card"><h4>Jeep Safari</h4><p>${b.jeepCost ? '~₹' + b.jeepCost.toLocaleString('en-IN') : '₹0'}</p><small>${esc(b.pkg.title)}</small></div>
+        <div class="mini-card"><h4>Est. Tickets (5 Adults)</h4><p>~₹${b.tickets.toLocaleString('en-IN')}</p><small>From active sights only</small></div>
+        <div class="mini-card"><h4>Pending Total (Ex. Food/Fuel)</h4><p>~₹${b.total.toLocaleString('en-IN')}</p><small>+ meals, shopping &amp; fuel</small></div>
+      `;
+    }
+
+    function catBadge(cat) {
+      const m = { car: ['b-car', '🚗 Car'], jeep: ['b-jeep', '🚙 Jeep'], food: ['b-food', '🍽️ Meal'], shop: ['b-shop', '🛍️ Shop'], stay: ['b-stay', '🏨 Stay'] };
+      const [c, t] = m[cat] || m.car;
+      return `<span class="badge ${c}">${t}</span>`;
+    }
+
+    function renderPlanner() {
+      const day = state.activeDay;
+      const calc = computeDaySchedule(day);
+      const first = calc.rows[0], last = calc.rows[calc.rows.length - 1];
+      document.getElementById('day-summary').innerHTML = `
+        <div class="sum-items">
+          <div class="sum-item"><strong>${calc.rows.length}</strong> stops</div>
+          <div class="sum-item"><strong>${first ? fmtTime(first.start) : '—'} → ${last ? fmtTime(last.end) : '—'}</strong></div>
+          <div class="sum-item">Drive <strong>~${fmtDur(calc.totalDrive)}</strong></div>
+          ${calc.warnCount ? `<div class="sum-item" style="color:var(--must);"><strong>⚠ ${calc.warnCount} alert${calc.warnCount > 1 ? 's' : ''}</strong></div>` : `<div class="sum-item" style="color:var(--ok);"><strong>✓ Smooth</strong></div>`}
+        </div>
+        <div class="sum-actions">
+          <button class="btn-sm" onclick="autoSortPriority(${day})">🔥 Must First</button>
+          <button class="btn-sm ${state.viewMode === 'cards' ? 'active' : ''}" onclick="setView('cards')">Cards</button>
+          <button class="btn-sm ${state.viewMode === 'table' ? 'active' : ''}" onclick="setView('table')">Table</button>
+          <button class="btn-sm amber" onclick="openCustomModal(${day})">+ Custom</button>
+        </div>`;
+
+      const c = document.getElementById('schedule-container');
+      if (state.viewMode === 'table') {
+        c.innerHTML = `<div class="table-wrap"><table>
+          <thead><tr><th>Time</th><th>Drive</th><th>Stop (Tap for details)</th><th>Dur</th><th>Tier</th><th>Alerts</th><th></th></tr></thead>
+          <tbody>${calc.rows.map(r => {
+            const s = r.stop; const ml = getStopMeal(s); const isFixed = s.part === 'post_anchor';
+            return `<tr>
+              <td style="white-space:nowrap;font-weight:700;color:var(--forest);cursor:pointer;" onclick="openStopDetail('${s.id}')">${fmtTime(r.start)}<br><small style="color:var(--muted);">${fmtTime(r.end)}</small></td>
+              <td style="white-space:nowrap;">${r.travelMin ? '~' + fmtDur(r.travelMin) : '—'}</td>
+              <td style="cursor:pointer;" onclick="openStopDetail('${s.id}')"><strong>${s.icon || ''} ${esc(s.name)}</strong>${ml ? `<br><span style="color:var(--food);font-weight:700;">→ ${esc(ml.name)} (${esc(ml.town)})</span>` : ''}</td>
+              <td style="white-space:nowrap;">${s.durationMin ? fmtDur(s.durationMin) : '—'}</td>
+              <td>${s.status === 'must' ? '🔥 Must' : '◎ Opt'}</td>
+              <td>${r.warns.map(w => `<span style="color:var(--must);font-weight:700;">⚠ ${esc(w)}</span>`).join('<br>') || '✓'}</td>
+              <td>${!isFixed ? `<button class="icon-btn danger" title="Remove" onclick="deleteStop('${s.id}')">🗑</button>` : ''}</td>
+            </tr>`;
+          }).join('')}</tbody></table></div>`;
+      } else {
+        let html = '<div class="timeline">';
+        calc.rows.forEach((r, idx) => {
+          const s = r.stop;
+          const p = getStopPlace(s);
+          const ml = getStopMeal(s);
+          const sh = getStopShop(s);
+          const isFixed = s.part === 'post_anchor';
+          const canTap = !!(p || ml || sh || s.refType === 'stay' || s.note);
+          const isMustTry = (p && p.tier === 'must') || (ml && ml.tier === 'must') || (sh && sh.tier === 'must');
+
+          if (idx > 0 && r.travelMin > 0) {
+            html += `<div class="travel-connector">Drive ~${fmtDur(r.travelMin)}${state.bufferPct > 0 ? ` (+${state.bufferPct}%)` : ''}</div>`;
+          }
+          html += `
+            <div class="stop-card cat-${s.category} ${r.warns.length ? 'has-warn' : ''}">
+              <div class="stop-top ${canTap ? 'stop-clickable' : ''}" ${canTap ? `onclick="openStopDetail('${s.id}')"` : ''}>
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">${fmtTime(r.start)}</span>
+                  <span class="stop-clock-end">${s.durationMin > 0 ? '→ ' + fmtTime(r.end) : 'Milestone'}</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">${s.icon || ''} ${esc(s.name)}</div>
+                  <div class="stop-sub">${esc(s.sub || (p ? p.short : '') || (sh ? sh.short : ''))}</div>
+                </div>
+                ${canTap ? '<span class="tap-hint">Details ›</span>' : ''}
+              </div>
+              <div class="badge-row">
+                ${catBadge(s.category)}
+                ${isMustTry ? '<span class="badge b-must-try">🔥 MUST TRY</span>' : (s.status === 'must' ? '<span class="badge b-must-soft">⭐ In Plan</span>' : '<span class="badge b-opt">◎ Optional</span>')}
+                ${p && p.infant ? '<span class="badge b-ok">👶 Easy</span>' : ''}
+                ${p && p.estFee ? `<span class="badge b-info">~₹${p.estFee}/adult</span>` : ''}
+                ${r.warns.map(w => `<span class="badge b-warn">⚠ ${esc(w)}</span>`).join('')}
+              </div>
+              ${s.mealSlot ? renderMealPicker(s.mealSlot) : ''}
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('${s.id}', this.value)">
+                    <option value="must" ${s.status === 'must' ? 'selected' : ''}>🔥 Must Visit</option>
+                    <option value="optional_on" ${s.status === 'optional_on' ? 'selected' : ''}>◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  ${s.durationMin > 0 || s.custom ? `<div class="stepper"><button onclick="adjDur('${s.id}',-15)">−</button><span>${s.durationMin}m</span><button onclick="adjDur('${s.id}',15)">+</button></div>` : ''}
+                </div>
+                <div class="ctrl-group">
+                  ${!isFixed && s.part !== 'morning' ? `
+                    <button class="icon-btn" onclick="moveStop('${s.id}',-1)" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                    <button class="icon-btn" onclick="moveStop('${s.id}',1)" ${idx === calc.rows.length - 1 ? 'disabled' : ''}>↓</button>
+                    <button class="icon-btn" onclick="switchDay('${s.id}')">⇄ D${day === 1 ? 2 : 1}</button>
+                  ` : ''}
+                  ${!isFixed ? `<button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('${s.id}')">🗑</button>` : ''}
+                </div>
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+        c.innerHTML = html;
+      }
+
+      // Standby Tray
+      const opt = document.getElementById('optional-tray');
+      if (calc.optionalOff.length) {
+        opt.classList.remove('hidden');
+        opt.innerHTML = `<div class="tray-title"><span>💤 Optional Standby — Tap to Import into Day ${day}</span><span class="badge b-opt">${calc.optionalOff.length}</span></div>
+          <div class="tray-grid">${calc.optionalOff.map(s => `
+            <div class="tray-card">
+              <div class="tray-card-info" onclick="openStopDetail('${s.id}')">
+                <strong>${s.icon || ''} ${esc(s.name)}</strong>
+                <small>${esc(s.sub || '')} • ${s.durationMin}m • Tap for details</small>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="btn-sm primary" onclick="setStopStatus('${s.id}','optional_on')">+ Add</button>
+                <button class="btn-sm danger" title="Remove completely" onclick="deleteStop('${s.id}')">✕</button>
+              </div>
+            </div>`).join('')}</div>`;
+      } else opt.classList.add('hidden');
+
+      // Skipped Tray
+      const sk = document.getElementById('skipped-tray');
+      if (calc.skipped.length) {
+        sk.classList.remove('hidden');
+        sk.innerHTML = `<div class="tray-title"><span>✕ Skipped Stops</span><span class="badge b-info">${calc.skipped.length}</span></div>
+          <div class="tray-grid">${calc.skipped.map(s => `
+            <div class="tray-card" style="opacity:0.8;">
+              <div class="tray-card-info"><strong style="text-decoration:line-through;">${s.icon || ''} ${esc(s.name)}</strong><small>${esc(s.sub || '')}</small></div>
+              <div style="display:flex;gap:4px;">
+                <button class="btn-sm" onclick="setStopStatus('${s.id}','optional_on')">↺ Restore</button>
+                <button class="btn-sm danger" title="Remove completely" onclick="deleteStop('${s.id}')">✕</button>
+              </div>
+            </div>`).join('')}</div>`;
+      } else sk.classList.add('hidden');
+    }
+
+    function renderMealPicker(slotKey) {
+      const opts = MEAL_OPTIONS[slotKey] || [];
+      const curId = state.selectedMeals[slotKey] || opts[0];
+      const cur = RESTAURANTS.find(r => r.id === curId);
+      return `<div class="meal-pick">
+        <div class="meal-pick-head"><span>🍽️ Chosen Restaurant</span>${cur ? `<button class="btn-sm" style="padding:2px 7px;font-size:0.68rem;" onclick="openRestaurantDetail('${cur.id}')">Must-Order Dishes ›</button>` : ''}</div>
+        <select class="clean-select" onchange="pickMeal('${slotKey}', this.value)">
+          ${opts.map(id => {
+            const r = RESTAURANTS.find(x => x.id === id); if (!r) return '';
+            return `<option value="${r.id}" ${r.id === curId ? 'selected' : ''}>${r.tier === 'must' ? '🔥 ' : '◎ '}${esc(r.name)} (${esc(r.town)}) — ★${r.rating}</option>`;
+          }).join('')}
+        </select>
+        ${cur ? `<div class="meal-meta"><span>🕒 ${esc(cur.hours)}</span>${cur.phone ? `<a class="link-sm" href="tel:${cur.phone}">📞 Call</a>` : ''}</div>` : ''}
+      </div>`;
+    }
+
+    // --- PLACES DIRECTORY ---
+    function renderPlacesDir() {
+      const q = (state.placeSearch || '').toLowerCase();
+      const f = state.placeFilter || 'all';
+      const groups = [
+        { key: 'must', title: '🔥 MUST VISIT — Top Priority Highlights', cls: 'gh-must', test: p => p.tier === 'must' },
+        { key: 'vagamon_opt', title: '◎ Optional — In Vagamon & Off-Road Jeep', cls: 'gh-opt', test: p => p.tier !== 'must' && (p.zone === 'vagamon' || p.zone === 'jeep') },
+        { key: 'enroute_opt', title: '🛣️ Optional — En Route (Punalur / Kanjirappally / Kuttikkanam)', cls: 'gh-opt', test: p => p.tier !== 'must' && p.zone === 'enroute' }
+      ];
+      let html = '';
+      groups.forEach(g => {
+        const items = PLACES_CATALOG.filter(p => {
+          if (!g.test(p)) return false;
+          if (f === 'must' && p.tier !== 'must') return false;
+          if (f === 'optional' && p.tier !== 'optional') return false;
+          if (f === 'vagamon' && p.zone !== 'vagamon') return false;
+          if (f === 'enroute' && p.zone !== 'enroute') return false;
+          if (f === 'jeep' && p.zone !== 'jeep') return false;
+          if (f === 'infant' && !p.infant) return false;
+          if (q && !(p.name + ' ' + p.area + ' ' + p.short + ' ' + p.mustDo.join(' ') + ' ' + p.tips.join(' ')).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!items.length) return;
+        html += `<div class="group-header ${g.cls}"><span>${g.title}</span><span>${items.length}</span></div><div class="cards-grid">`;
+        items.forEach(p => {
+          const inDay = findPlanDayForRef('place', p.id);
+          html += `
+            <div class="dir-card ${p.tier === 'must' ? 'is-must' : 'is-opt'} ${inDay ? 'is-selected' : ''}">
+              <div class="dir-body" onclick="openPlaceDetail('${p.id}')">
+                <div class="dir-top">
+                  <div class="dir-name">${p.icon} ${esc(p.name)}</div>
+                  <span class="rating-pill">★ ${esc(p.rating)}</span>
+                </div>
+                <div class="dir-meta">📍 ${esc(p.area)}</div>
+                <div class="badge-row">
+                  ${p.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST VISIT</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+                  ${p.zone === 'jeep' ? '<span class="badge b-jeep">4x4 Jeep</span>' : p.zone === 'enroute' ? '<span class="badge b-car">En Route</span>' : ''}
+                  ${p.infant ? '<span class="badge b-ok">👶 Easy</span>' : ''}
+                  ${inDay ? `<span class="badge b-stay">✓ In D${inDay}</span>` : ''}
+                </div>
+                <div class="dir-short">${esc(p.short)}</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('${p.id}')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  ${inDay ? `<button class="btn-sm danger" onclick="removeRefFromPlan('place','${p.id}')">🗑 Remove D${inDay}</button>` : ''}
+                  ${inDay !== 1 ? `<button class="btn-sm primary" onclick="addPlaceToPlan('${p.id}',1)">+ D1</button>` : ''}
+                  ${inDay !== 2 ? `<button class="btn-sm primary" onclick="addPlaceToPlan('${p.id}',2)">+ D2</button>` : ''}
+                </div>
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+      });
+      document.getElementById('places-directory').innerHTML = html || '<p style="color:var(--muted);padding:12px;">No matching places found.</p>';
+    }
+
+    // --- RESTAURANTS DIRECTORY ---
+    function defaultMealSlotFor(r) {
+      if (r.id === 'naira') return 'd2_tea';
+      if (r.group === 'breakfast') return 'd1_breakfast';
+      if (r.group === 'vagamon') return 'd1_dinner';
+      if (r.group === 'return') return 'd2_dinner';
+      return r.tags.includes('cafe') ? 'd2_tea' : 'd1_coffee';
+    }
+    function slotLabel(slot) {
+      return { d1_breakfast: 'Breakfast', d1_coffee: 'D1 Coffee', d1_lunch: 'D1 Lunch', d1_dinner: 'D1 Dinner', d2_lunch: 'D2 Lunch', d2_tea: 'D2 Tea', d2_dinner: 'Return Dinner' }[slot] || slot;
+    }
+
+    function renderFoodDir() {
+      const q = (state.foodSearch || '').toLowerCase();
+      const f = state.foodFilter || 'all';
+      const groups = [
+        { key: 'must', title: '🔥 MUST TRY — Top Priority Restaurants', cls: 'gh-must', test: r => r.tier === 'must' },
+        { key: 'breakfast', title: '🌅 Other Breakfast Stops', cls: 'gh-food', test: r => r.tier !== 'must' && r.group === 'breakfast' },
+        { key: 'midway', title: '☕ Other Mid-Way Cafés & Meals', cls: 'gh-food', test: r => r.tier !== 'must' && r.group === 'midway' },
+        { key: 'vagamon', title: '⛰️ Other Vagamon Options', cls: 'gh-food', test: r => r.tier !== 'must' && r.group === 'vagamon' },
+        { key: 'return', title: '🌙 Other Return Dinner Stops', cls: 'gh-food', test: r => r.tier !== 'must' && r.group === 'return' }
+      ];
+      let html = '';
+      groups.forEach(g => {
+        const items = RESTAURANTS.filter(r => {
+          if (!g.test(r)) return false;
+          if (f === 'must' && r.tier !== 'must') return false;
+          if (f !== 'all' && f !== 'must' && !r.tags.includes(f)) return false;
+          if (q && !(r.name + ' ' + r.town + ' ' + r.short + ' ' + r.mustOrder.join(' ') + ' ' + r.tags.join(' ')).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!items.length) return;
+        html += `<div class="group-header ${g.cls}"><span>${g.title}</span><span>${items.length}</span></div><div class="cards-grid">`;
+        items.forEach(r => {
+          const slot = defaultMealSlotFor(r);
+          const lbl = slotLabel(slot);
+          const picked = state.selectedMeals[slot] === r.id;
+          html += `
+            <div class="dir-card ${r.tier === 'must' ? 'is-must' : 'is-opt'} ${picked ? 'is-selected' : ''}">
+              <div class="dir-body" onclick="openRestaurantDetail('${r.id}')">
+                <div class="dir-top">
+                  <div class="dir-name">${esc(r.name)}</div>
+                  <span class="rating-pill">★ ${esc(r.rating)}</span>
+                </div>
+                <div class="dir-meta">📍 ${esc(r.town)} • 🕒 ${esc(r.hours)}</div>
+                <div class="badge-row">
+                  ${r.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST TRY</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+                  ${r.tags.includes('veg') ? '<span class="badge b-ok">Veg Friendly</span>' : ''}
+                  ${r.tags.includes('cafe') ? '<span class="badge b-info">☕ Café</span>' : ''}
+                </div>
+                <div class="dir-short">${esc(r.short)}</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('${r.id}')">🍴 Dishes</button>
+                <button class="btn-sm ${picked ? 'active' : 'primary'}" onclick="assignRestaurant('${slot}','${r.id}')">${picked ? '✓ ' + lbl : 'Use: ' + lbl}</button>
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+      });
+      document.getElementById('food-directory').innerHTML = html || '<p style="color:var(--muted);padding:12px;">No matching restaurants found.</p>';
+    }
+
+    // --- SHOPPING DIRECTORY ---
+    function renderShopDir() {
+      const q = (state.shopSearch || '').toLowerCase();
+      const f = state.shopFilter || 'all';
+      const groups = [
+        { key: 'must', title: '🔥 MUST BUY STOPS — Top Quality Local Picks', cls: 'gh-must', test: s => s.tier === 'must' },
+        { key: 'vagamon', title: '⛰️ Other Shops in Vagamon', cls: 'gh-shop', test: s => s.tier !== 'must' && s.group === 'vagamon' },
+        { key: 'elappara', title: '🌿 Other Stops — Elappara / Kuttikkanam', cls: 'gh-shop', test: s => s.tier !== 'must' && s.group === 'elappara' },
+        { key: 'route', title: '🍪 Other Bakeries — Kanjirappally / Punalur', cls: 'gh-shop', test: s => s.tier !== 'must' && s.group === 'route' }
+      ];
+      let html = '';
+      groups.forEach(g => {
+        const items = SHOPS.filter(s => {
+          if (!g.test(s)) return false;
+          if (f === 'must' && s.tier !== 'must') return false;
+          if (f !== 'all' && f !== 'must' && s.group !== f) return false;
+          if (q && !(s.name + ' ' + s.town + ' ' + s.short + ' ' + s.buyItems.join(' ')).toLowerCase().includes(q)) return false;
+          return true;
+        });
+        if (!items.length) return;
+        html += `<div class="group-header ${g.cls}"><span>${g.title}</span><span>${items.length}</span></div><div class="cards-grid">`;
+        items.forEach(s => {
+          const inDay = findPlanDayForRef('shop', s.id);
+          const sug = s.group === 'vagamon' ? 1 : 2;
+          html += `
+            <div class="dir-card ${s.tier === 'must' ? 'is-must' : 'is-opt'} ${inDay ? 'is-selected' : ''}">
+              <div class="dir-body" onclick="openShopDetail('${s.id}')">
+                <div class="dir-top">
+                  <div class="dir-name">${esc(s.name)}</div>
+                  <span class="rating-pill">★ ${esc(s.rating)}</span>
+                </div>
+                <div class="dir-meta">📍 ${esc(s.town)} • 🕒 ${esc(s.hours)}</div>
+                <div class="badge-row">
+                  ${s.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST BUY</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+                  ${inDay ? `<span class="badge b-stay">✓ In D${inDay}</span>` : ''}
+                </div>
+                <div class="dir-short">${esc(s.short)}</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('${s.id}')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  ${inDay ? `<button class="btn-sm danger" onclick="removeRefFromPlan('shop','${s.id}')">🗑 Remove D${inDay}</button>` : `<button class="btn-sm primary" onclick="addShopToPlan('${s.id}',${sug})">+ Add D${sug}</button>`}
+                </div>
+              </div>
+            </div>`;
+        });
+        html += '</div>';
+      });
+      document.getElementById('shop-directory').innerHTML = html || '<p style="color:var(--muted);padding:12px;">No matching shopping stops found.</p>';
+    }
+
+    function renderJeepSection() {
+      document.getElementById('jeep-cards').innerHTML = JEEP_PACKAGES.map(p => {
+        const active = state.jeepPkg === p.id;
+        return `<div class="dir-card ${active ? 'is-must is-selected' : 'is-opt'}">
+          <div class="dir-top"><span class="badge ${p.id === 'uluppuni_sunrise' ? 'b-must-try' : 'b-jeep'}">${p.badge}</span>${active ? '<span class="rating-pill">✓ Active</span>' : ''}</div>
+          <div class="dir-name" style="margin-top:4px;">${esc(p.title)}</div>
+          <div class="price-big">${p.price ? '~₹' + p.price.toLocaleString('en-IN') : '₹0'} <span>${esc(p.label)}</span></div>
+          <div class="dir-meta">📅 ${esc(p.day)}</div>
+          <ul class="bullet-list" style="margin-top:6px;">${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>
+          <div class="dir-meta" style="margin-top:4px;">${esc(p.note)}</div>
+          <div class="dir-foot"><button class="btn-sm ${active ? 'active' : 'primary'}" style="width:100%;justify-content:center;" onclick="selectJeepPkg('${p.id}')">${active ? '✓ Selected' : 'Use This Package'}</button></div>
+        </div>`;
+      }).join('');
+      document.getElementById('jeep-operators').innerHTML = JEEP_OPS.map(o => `
+        <div class="dir-card">
+          <div class="dir-top"><div class="dir-name">${esc(o.name)}</div><span class="rating-pill">★ ${o.rating}</span></div>
+          <div class="dir-meta">${esc(o.meta)}</div>
+          <div class="dir-foot"><a class="btn-sm primary" href="tel:+91${o.phone.replace(/^0/, '')}">📞 ${o.phone}</a></div>
+        </div>`).join('');
+    }
+
+    function renderChecklists() {
+      document.getElementById('prep-checklist').innerHTML = PREP_ITEMS.map(i => {
+        const d = !!state.checklist[i.k];
+        return `<label class="check-item ${d ? 'done' : ''}"><input type="checkbox" ${d ? 'checked' : ''} onchange="toggleCheck('checklist','${i.k}',this.checked)" /><span>${esc(i.txt)}</span></label>`;
+      }).join('');
+      document.getElementById('shop-bag').innerHTML = SHOP_BAG.map(i => {
+        const d = !!state.shopBag[i.k];
+        return `<label class="check-item ${d ? 'done' : ''}"><input type="checkbox" ${d ? 'checked' : ''} onchange="toggleCheck('shopBag','${i.k}',this.checked)" /><span>${esc(i.txt)}</span></label>`;
+      }).join('');
+    }
+
+    // =========================================================================
+    // DETAIL BOTTOM SHEETS
+    // =========================================================================
+    function showDetail(html) {
+      document.getElementById('detail-modal-content').innerHTML = '<div class="sheet-handle"></div>' + html;
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function openPlaceDetail(placeId) {
+      const p = PLACES_CATALOG.find(x => x.id === placeId); if (!p) return;
+      const inDay = findPlanDayForRef('place', p.id);
+      showDetail(`
+        <div class="modal-head">
+          <div>
+            <h3>${p.icon} ${esc(p.name)}</h3>
+            <div class="badge-row">
+              ${p.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST VISIT</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+              <span class="badge b-ok">★ ${esc(p.rating)}</span>
+              ${p.infant ? '<span class="badge b-ok">👶 Easy w/ Infant</span>' : ''}
+              ${p.estFee ? `<span class="badge b-info">~₹${p.estFee}/adult</span>` : ''}
+            </div>
+          </div>
+          <button class="icon-btn" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="dir-meta">📍 ${esc(p.area)} • 🕒 ${esc(p.hours)} • Suggested stay: <strong>${p.dur} mins</strong></div>
+        <div class="detail-block must-block">
+          <h4>Important Things to Do</h4>
+          <ul class="bullet-list">${p.mustDo.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-block warn-block">
+          <h4>Good to Know &amp; Tips</h4>
+          <ul class="bullet-list">${p.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-actions">
+          ${inDay ? `<button class="btn-sm danger" onclick="removeRefFromPlan('place','${p.id}');closeModal('detail-modal')">🗑 Remove D${inDay}</button>` : ''}
+          ${inDay !== 1 ? `<button class="btn-sm primary" onclick="addPlaceToPlan('${p.id}',1);closeModal('detail-modal')">+ Add Day 1</button>` : ''}
+          ${inDay !== 2 ? `<button class="btn-sm primary" onclick="addPlaceToPlan('${p.id}',2);closeModal('detail-modal')">+ Add Day 2</button>` : ''}
+        </div>`);
+    }
+
+    function openRestaurantDetail(restId) {
+      const r = RESTAURANTS.find(x => x.id === restId); if (!r) return;
+      const slot = defaultMealSlotFor(r);
+      const possibleSlots = Object.keys(MEAL_OPTIONS).filter(k =>
+        (r.group === 'vagamon' && (k.includes('lunch') || k.includes('dinner'))) ||
+        (r.group === 'breakfast' && (k === 'd1_breakfast' || k === 'd2_dinner')) ||
+        (r.group === 'return' && k === 'd2_dinner') ||
+        (r.group === 'midway' && (k === 'd1_coffee' || k === 'd2_tea' || k === 'd2_lunch'))
+      );
+      if (!possibleSlots.length) possibleSlots.push(slot);
+      showDetail(`
+        <div class="modal-head">
+          <div>
+            <h3>🍽️ ${esc(r.name)}</h3>
+            <div class="badge-row">
+              ${r.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST TRY</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+              <span class="badge b-ok">★ ${esc(r.rating)}</span>
+              ${r.tags.includes('veg') ? '<span class="badge b-ok">Veg Friendly</span>' : ''}
+            </div>
+          </div>
+          <button class="icon-btn" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="dir-meta">📍 ${esc(r.town)} • 🕒 ${esc(r.hours)}</div>
+        <div class="detail-block must-block">
+          <h4>Must-Order Dishes</h4>
+          <ul class="bullet-list">${r.mustOrder.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-block warn-block">
+          <h4>Tips &amp; Practical Info</h4>
+          <ul class="bullet-list">${r.tips.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-actions">
+          ${r.phone ? `<a class="btn-sm" href="tel:${r.phone}">📞 Call</a>` : ''}
+          ${possibleSlots.slice(0, 3).map(sk => `<button class="btn-sm primary" onclick="assignRestaurant('${sk}','${r.id}');closeModal('detail-modal')">Set: ${slotLabel(sk)}</button>`).join('')}
+        </div>`);
+    }
+
+    function openShopDetail(shopId) {
+      const s = SHOPS.find(x => x.id === shopId); if (!s) return;
+      const inDay = findPlanDayForRef('shop', s.id);
+      showDetail(`
+        <div class="modal-head">
+          <div>
+            <h3>🛍️ ${esc(s.name)}</h3>
+            <div class="badge-row">
+              ${s.tier === 'must' ? '<span class="badge b-must-try">🔥 MUST BUY</span>' : '<span class="badge b-opt">◎ Optional</span>'}
+              <span class="badge b-ok">★ ${esc(s.rating)}</span>
+            </div>
+          </div>
+          <button class="icon-btn" onclick="closeModal('detail-modal')">✕</button>
+        </div>
+        <div class="dir-meta">📍 ${esc(s.town)} • 🕒 ${esc(s.hours)}</div>
+        <div class="detail-block must-block">
+          <h4>Important Items to Buy</h4>
+          <ul class="bullet-list">${s.buyItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="detail-block warn-block">
+          <h4>Good to Know</h4>
+          <ul class="bullet-list">${(Array.isArray(s.tips) ? s.tips : [s.tips]).filter(Boolean).map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+        </div>
+        <div class="modal-actions">
+          ${s.phone ? `<a class="btn-sm" href="tel:${s.phone}">📞 Call</a>` : ''}
+          ${inDay ? `<button class="btn-sm danger" onclick="removeRefFromPlan('shop','${s.id}');closeModal('detail-modal')">🗑 Remove D${inDay}</button>` : ''}
+          ${inDay !== 1 ? `<button class="btn-sm primary" onclick="addShopToPlan('${s.id}',1);closeModal('detail-modal')">+ Add D1</button>` : ''}
+          ${inDay !== 2 ? `<button class="btn-sm primary" onclick="addShopToPlan('${s.id}',2);closeModal('detail-modal')">+ Add D2</button>` : ''}
+        </div>`);
+    }
+
+    function openStopDetail(stopId) {
+      const s = state.stops.find(x => x.id === stopId); if (!s) return;
+      if (s.mealSlot) {
+        const cur = getStopMeal(s);
+        if (cur) return openRestaurantDetail(cur.id);
+      }
+      if (s.refType === 'place' && s.refId) return openPlaceDetail(s.refId);
+      if (s.refType === 'shop' && s.refId) return openShopDetail(s.refId);
+      if (s.refType === 'stay') {
+        return showDetail(`
+          <div class="modal-head"><h3>🏨 Priyas Villa Vagamon by VOYE HOMES</h3><button class="icon-btn" onclick="closeModal('detail-modal')">✕</button></div>
+          <div class="detail-block must-block">
+            <h4>Confirmed Reservation #PVV0000886</h4>
+            <ul class="bullet-list">
+              <li>Check-in: <strong>Dec 24 at 2:00 PM</strong> | Check-out: <strong>Dec 25 at 11:00 AM</strong></li>
+              <li>2 Premium Rooms — Room 1 (3 adults ₹6,200) &amp; Room 2 (2 adults + 1 infant ₹5,000), CP breakfast included</li>
+              <li>Total ₹11,760.00 (incl. ₹560 GST) | Paid ₹9,400.00 | <strong>Balance due ₹2,360.00</strong></li>
+            </ul>
+          </div>
+          <div class="detail-block warn-block">
+            <h4>Important Arrival Tips</h4>
+            <ul class="bullet-list">
+              <li>Last ~1 km is a narrow, steep tea-estate road — drive slowly</li>
+              <li>No working lift reported for first-floor rooms (keep infant bag light)</li>
+              <li>100% cancellation/no-show fee applies on or after Dec 19, 2026</li>
+            </ul>
+          </div>
+          <div class="modal-actions">
+            <a class="btn-sm primary" href="tel:+919539690660">📞 Caretaker (+91 95396 90660)</a>
+            <a class="btn-sm" href="tel:+919633123888">📞 Support</a>
+          </div>`);
+      }
+      if (s.note) {
+        showDetail(`<div class="modal-head"><h3>${s.icon || '📍'} ${esc(s.name)}</h3><button class="icon-btn" onclick="closeModal('detail-modal')">✕</button></div><div class="detail-block"><p style="font-size:0.86rem;">${esc(s.note)}</p></div>`);
+      }
+    }
+
+    // =========================================================================
+    // ACTIONS
+    // =========================================================================
+    function addPlaceToPlan(placeId, day) {
+      const p = PLACES_CATALOG.find(x => x.id === placeId); if (!p) return;
+      let existing = state.stops.find(s => s.refType === 'place' && s.refId === placeId);
+      if (existing) {
+        existing.day = day;
+        existing.status = p.tier === 'must' ? 'must' : 'optional_on';
+      } else {
+        const list = state.stops.filter(s => s.day === day);
+        const anchor = day === 1 ? list.find(s => s.id === 'd1_dinner') : list.find(s => s.id === 'd2_dinner');
+        const order = anchor ? anchor.order - 0.5 : (list.reduce((m, x) => Math.max(m, x.order), 0) + 1);
+        state.stops.push({
+          id: 'pl_' + placeId, day, order, loc: p.loc, category: p.cat, icon: p.icon,
+          name: p.name, sub: p.short, durationMin: p.dur, defaultTravelMin: 20,
+          status: p.tier === 'must' ? 'must' : 'optional_on', refType: 'place', refId: p.id, custom: true
+        });
+      }
+      normalizeDayOrders(day);
+      saveState(); renderAll();
+      toast(`Added "${p.name}" to Day ${day}!`);
+    }
+
+    function addShopToPlan(shopId, day) {
+      const sh = SHOPS.find(x => x.id === shopId); if (!sh) return;
+      let existing = state.stops.find(s => s.refType === 'shop' && s.refId === shopId);
+      if (existing) {
+        existing.day = day;
+        existing.status = sh.tier === 'must' ? 'must' : 'optional_on';
+      } else {
+        const list = state.stops.filter(s => s.day === day);
+        const anchor = day === 1 ? list.find(s => s.id === 'd1_dinner') : list.find(s => s.id === 'd2_dinner');
+        const order = anchor ? anchor.order - 0.4 : (list.reduce((m, x) => Math.max(m, x.order), 0) + 1);
+        state.stops.push({
+          id: 'sh_' + shopId, day, order, loc: sh.loc, category: 'shop', icon: '🛍️',
+          name: `Shop: ${sh.name}`, sub: sh.short, durationMin: 25, defaultTravelMin: 15,
+          status: 'optional_on', refType: 'shop', refId: sh.id, custom: true
+        });
+      }
+      normalizeDayOrders(day);
+      saveState(); renderAll();
+      toast(`Added "${sh.name}" to Day ${day}!`);
+    }
+
+    function assignRestaurant(slotKey, restId) {
+      state.selectedMeals[slotKey] = restId;
+      if (MEAL_OPTIONS[slotKey] && !MEAL_OPTIONS[slotKey].includes(restId)) MEAL_OPTIONS[slotKey].push(restId);
+      saveState(); renderFoodDir(); renderPlanner();
+      const r = RESTAURANTS.find(x => x.id === restId);
+      toast(`Set ${r ? r.name : 'restaurant'} for ${slotLabel(slotKey)}!`);
+    }
+
+    function pickMeal(slotKey, restId) {
+      state.selectedMeals[slotKey] = restId;
+      saveState(); renderPlanner(); renderFoodDir();
+    }
+
+    function selectJeepPkg(pkgId) {
+      state.jeepPkg = pkgId;
+      let js = state.stops.find(s => s.id === 'd2_jeep');
+      if (!js && pkgId !== 'none') {
+        js = { id: 'd2_jeep', day: 2, order: 1, loc: 'villa', category: 'jeep', icon: '🚙', name: '4x4 Uluppuni Off-Road Jeep Safari', sub: 'Top Station, Kottamala, Tunnel & Falls', durationMin: 180, defaultTravelMin: 0, status: 'must', part: 'morning', refType: 'place', refId: 'p_uluppuni' };
+        state.stops.unshift(js);
+      }
+      if (js) {
+        if (pkgId === 'none') { js.status = 'skip'; if (state.d2Safari < '08:00') state.d2Safari = '08:30'; }
+        else if (pkgId === 'uluppuni_sunrise') { js.day = 2; js.part = 'morning'; js.order = 1; js.durationMin = 180; js.status = 'must'; js.name = '4x4 Uluppuni Off-Road Jeep Safari'; js.refId = 'p_uluppuni'; state.d2Safari = '05:30'; }
+        else if (pkgId === 'uluppuni_sunset') { js.day = 1; js.part = undefined; const pine = state.stops.find(x => x.id === 'd1_pine'); js.order = pine ? pine.order + 0.5 : 6.5; js.durationMin = 180; js.status = 'must'; js.name = '4x4 Uluppuni Sunset Jeep Safari'; js.refId = 'p_uluppuni'; state.d2Safari = '08:30'; normalizeDayOrders(1); }
+        else if (pkgId === 'illikkal') { js.day = 2; js.part = 'morning'; js.order = 1; js.durationMin = 240; js.status = 'must'; js.name = '4x4 Illikkal Kallu & Marmala Falls Safari'; js.refId = 'p_illikkal'; }
+      }
+      saveState(); renderAll();
+      toast('Jeep plan synced & timings updated!');
+    }
+
+    function switchTab(tab) { state.activeTab = tab; saveState(); syncControls(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function setView(m) { state.viewMode = m; saveState(); renderPlanner(); }
+    function setStopStatus(id, st) { const s = state.stops.find(x => x.id === id); if (!s) return; s.status = st; saveState(); renderAll(); toast(st === 'skip' ? 'Skipped' : st === 'optional_off' ? 'Moved to standby' : 'Updated plan'); }
+    function adjDur(id, d) { const s = state.stops.find(x => x.id === id); if (!s) return; s.durationMin = Math.max(10, Math.min(360, (Number(s.durationMin) || 30) + d)); saveState(); renderPlanner(); }
+    function moveStop(id, dir) {
+      const s = state.stops.find(x => x.id === id); if (!s) return;
+      const act = state.stops.filter(x => x.day === s.day && (x.status === 'must' || x.status === 'optional_on')).sort((a, b) => a.order - b.order);
+      const i = act.findIndex(x => x.id === id), t = i + dir;
+      if (t < 0 || t >= act.length) return;
+      const o = act[t];
+      if (s.day === 2 && (o.part === 'morning' || o.part === 'post_anchor')) return;
+      normalizeDayOrders(s.day);
+      const tmp = s.order; s.order = o.order; o.order = tmp;
+      saveState(); renderPlanner();
+    }
+    function switchDay(id) {
+      const s = state.stops.find(x => x.id === id); if (!s) return;
+      s.day = s.day === 1 ? 2 : 1;
+      const mx = state.stops.filter(x => x.day === s.day).reduce((m, x) => Math.max(m, x.order), 0);
+      s.order = Math.max(1, mx - 1.5); normalizeDayOrders(s.day);
+      saveState(); renderAll(); toast(`Moved to Day ${s.day}!`);
+    }
+    function autoSortPriority(day) {
+      const list = state.stops.filter(s => s.day === day);
+      const rank = st => st.status === 'must' ? 0 : st.status === 'optional_on' ? 1 : 2;
+      if (day === 1) {
+        const head = list.filter(s => ['d1_breakfast', 'd1_coffee', 'd1_lunch', 'd1_checkin'].includes(s.id)).sort((a, b) => a.order - b.order);
+        const tail = list.filter(s => ['d1_dinner', 'd1_returnvilla'].includes(s.id)).sort((a, b) => a.order - b.order);
+        const mid = list.filter(s => !head.includes(s) && !tail.includes(s)).sort((a, b) => rank(a) - rank(b) || a.order - b.order);
+        [...head, ...mid, ...tail].forEach((s, i) => s.order = i + 1);
+      } else {
+        const morn = list.filter(s => s.part === 'morning' || s.part === 'post_anchor').sort((a, b) => a.order - b.order);
+        const tail = list.filter(s => ['d2_dinner', 'd2_home'].includes(s.id)).sort((a, b) => a.order - b.order);
+        const mid = list.filter(s => !morn.includes(s) && !tail.includes(s)).sort((a, b) => rank(a) - rank(b) || a.order - b.order);
+        [...morn, ...mid, ...tail].forEach((s, i) => s.order = i + 1);
+      }
+      saveState(); renderPlanner(); toast(`Day ${day} sorted: Must-Visit first!`);
+    }
+    function deleteStop(id) {
+      const target = state.stops.find(s => s.id === id);
+      if (!target) return;
+      lastRemovedBackup = JSON.parse(JSON.stringify(state.stops));
+      state.stops = state.stops.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+      toast(`Removed "${target.name}"`, true);
+    }
+    function removeRefFromPlan(refType, refId) {
+      const target = state.stops.find(s => s.refType === refType && s.refId === refId);
+      if (!target) return;
+      lastRemovedBackup = JSON.parse(JSON.stringify(state.stops));
+      state.stops = state.stops.filter(s => !(s.refType === refType && s.refId === refId));
+      saveState();
+      renderAll();
+      toast(`Removed "${target.name}"`, true);
+    }
+    function toggleCheck(b, k, v) { state[b][k] = v; saveState(); renderChecklists(); }
+
+    function openCustomModal(day) { if (day) document.getElementById('cust-day').value = String(day); document.getElementById('custom-modal').classList.remove('hidden'); }
+    function openResetModal() { document.getElementById('reset-modal').classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+    function confirmReset() {
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      lastRemovedBackup = null;
+      state = freshState();
+      saveState();
+      closeModal('reset-modal');
+      renderAll();
+      toast('Reset to defaults');
+    }
+
+    function saveCustomStop() {
+      const name = document.getElementById('cust-name').value.trim(); if (!name) return toast('Enter a stop name');
+      const day = Number(document.getElementById('cust-day').value);
+      const cat = document.getElementById('cust-cat').value;
+      const icons = { car: '📍', food: '🍽️', shop: '🛍️', jeep: '🚙' };
+      const mx = state.stops.filter(s => s.day === day).reduce((m, x) => Math.max(m, x.order), 0);
+      state.stops.push({
+        id: 'cust_' + Date.now(), day, order: Math.max(2, mx - 1.5), loc: 'town', category: cat, icon: icons[cat] || '📍',
+        name, sub: 'Custom stop', durationMin: Number(document.getElementById('cust-dur').value) || 30,
+        defaultTravelMin: Number(document.getElementById('cust-travel').value) || 0,
+        status: document.getElementById('cust-status').value, note: document.getElementById('cust-note').value.trim(), custom: true
+      });
+      normalizeDayOrders(day);
+      document.getElementById('cust-name').value = ''; document.getElementById('cust-note').value = '';
+      closeModal('custom-modal'); saveState(); state.activeTab = 'planner'; state.activeDay = day; renderAll();
+      toast(`Added "${name}" to Day ${day}!`);
+    }
+
+    function openShareModal() {
+      const d1 = computeDaySchedule(1), d2 = computeDaySchedule(2), b = computeBudget();
+      let lines = [
+        '🎄 *Vagamon Christmas Plan (Dec 24–25, 2026)*',
+        'Stay: Priyas Villa Vagamon by VOYE HOMES (#PVV0000886)',
+        '5 Adults + 1 Infant | 2 Premium Rooms (CP Breakfast)',
+        `Pending Villa Balance: ₹2,360 | Jeep: ${b.pkg.title} (${b.jeepCost ? '~₹' + b.jeepCost : '₹0'})`,
+        '', `*DAY 1 (Dec 24) — Depart ${fmtTime(toMins(state.d1Depart))}*`
+      ];
+      d1.rows.forEach(r => { const ml = getStopMeal(r.stop); lines.push(`• ${fmtTime(r.start)} – ${r.stop.name}${ml ? ' → ' + ml.name : ''}`); });
+      lines.push('', `*DAY 2 (Dec 25) — Leave Villa ${fmtTime(toMins(state.d2Leave))}*`);
+      d2.rows.forEach(r => { const ml = getStopMeal(r.stop); lines.push(`• ${fmtTime(r.start)} – ${r.stop.name}${ml ? ' → ' + ml.name : ''}`); });
+      document.getElementById('share-text').value = lines.join('\n');
+      document.getElementById('share-modal').classList.remove('hidden');
+    }
+
+    function copyShareText() {
+      const ta = document.getElementById('share-text');
+      ta.select();
+      try {
+        document.execCommand('copy');
+        toast('Copied for WhatsApp!');
+      } catch (e) {
+        toast('Select text and copy manually');
+      }
+    }
+
+    function openSaveModal() {
+      updateSaveBadge();
+      document.getElementById('save-modal').classList.remove('hidden');
+    }
+    function manualSaveNow() {
+      saveState();
+      toast('All changes saved in browser!');
+    }
+    function downloadSavedHtml() {
+      try {
+        saveState();
+        const clone = document.documentElement.cloneNode(true);
+        clone.querySelectorAll('.modal-backdrop, #toast').forEach(el => el.classList.add('hidden'));
+        const stateEl = clone.querySelector('#saved-trip-state');
+        if (stateEl) {
+          stateEl.textContent = JSON.stringify(state).replace(/</g, '\\u003c');
+        }
+        const fullHtml = '<!DOCTYPE html>\n' + clone.outerHTML;
+        const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'vagamon-my-saved-plan.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        closeModal('save-modal');
+        toast('Saved HTML downloaded with all your edits!');
+      } catch (e) {
+        toast('Download failed — try Export JSON');
+      }
+    }
+    function exportBackupJson() {
+      try {
+        saveState();
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'vagamon-plan-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+        toast('Backup JSON exported!');
+      } catch (e) { toast('Could not export JSON'); }
+    }
+    function importBackupJson(evt) {
+      const file = evt.target.files && evt.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || !Array.isArray(parsed.stops)) throw new Error('Invalid');
+          state = Object.assign(freshState(), parsed);
+          saveState();
+          renderAll();
+          closeModal('save-modal');
+          toast('Backup restored successfully!');
+        } catch (e) { toast('Invalid backup file'); }
+      };
+      reader.readAsText(file);
+      evt.target.value = '';
+    }
+
+    // Event Bindings
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('.day-pill').forEach(b => b.addEventListener('click', () => { state.activeDay = Number(b.dataset.day); saveState(); syncControls(); renderPlanner(); }));
+    document.getElementById('inp-d1-depart').addEventListener('input', e => { if (e.target.value) { state.d1Depart = e.target.value; saveState(); syncControls(); renderPlanner(); } });
+    document.getElementById('inp-d2-safari').addEventListener('input', e => { if (e.target.value) { state.d2Safari = e.target.value; saveState(); syncControls(); renderPlanner(); } });
+    document.getElementById('inp-d2-leave').addEventListener('input', e => { if (e.target.value) { state.d2Leave = e.target.value; saveState(); syncControls(); renderPlanner(); } });
+    document.getElementById('sel-buffer').addEventListener('change', e => { state.bufferPct = Number(e.target.value); saveState(); renderPlanner(); });
+    document.getElementById('chk-hold-checkin').addEventListener('change', e => { state.holdCheckin = e.target.checked; saveState(); renderPlanner(); });
+    document.querySelectorAll('.preset-row').forEach(r => {
+      const k = r.dataset.preset;
+      r.querySelectorAll('.mini-chip').forEach(c => c.addEventListener('click', () => { state[k] = c.dataset.val; saveState(); syncControls(); renderPlanner(); }));
+    });
+    function bindFilter(searchId, filterId, sKey, fKey, fn) {
+      document.getElementById(searchId).addEventListener('input', e => { state[sKey] = e.target.value; fn(); });
+      document.querySelectorAll(`#${filterId} .fpill`).forEach(p => p.addEventListener('click', () => {
+        document.querySelectorAll(`#${filterId} .fpill`).forEach(x => x.classList.remove('active'));
+        p.classList.add('active'); state[fKey] = p.dataset.f; fn();
+      }));
+    }
+    bindFilter('place-search', 'place-filters', 'placeSearch', 'placeFilter', renderPlacesDir);
+    bindFilter('food-search', 'food-filters', 'foodSearch', 'foodFilter', renderFoodDir);
+    bindFilter('shop-search', 'shop-filters', 'shopSearch', 'shopFilter', renderShopDir);
+    document.querySelectorAll('.modal-backdrop').forEach(bd => bd.addEventListener('click', e => { if (e.target === bd) bd.classList.add('hidden'); }));
+
+    renderAll();
+  </script>
+</body>
+</html>
