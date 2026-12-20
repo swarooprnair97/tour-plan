@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Vagamon Trip Studio | Dec 24–25, 2026</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #f2f5f2;
@@ -445,7 +444,7 @@
       <div class="hero-top">
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           <div class="hero-badge">🎄 Dec 24–25, 2026 • Interactive Studio</div>
-          <span class="save-pill" id="save-status">✓ Saved</span>
+          <span class="save-pill" id="save-status">✓ Saved 20:32</span>
         </div>
         <div class="hero-actions">
           <button class="hero-btn gold" onclick="openSaveModal()">💾 Save Changes</button>
@@ -489,8 +488,8 @@
         </div>
         <div class="studio-grid">
           <div class="ctrl-box">
-            <label class="ctrl-label" for="inp-d1-depart">Day 1 Depart (Kudappanakunnu)</label>
-            <input type="time" id="inp-d1-depart" class="time-input" value="06:30" />
+            <label class="ctrl-label" for="inp-d1-depart">Day 1 Depart (Starting)</label>
+            <input type="time" id="inp-d1-depart" class="time-input" value="06:30">
             <div class="preset-row" data-preset="d1Depart">
               <button class="mini-chip" data-val="05:30">5:30</button>
               <button class="mini-chip" data-val="06:00">6:00</button>
@@ -501,21 +500,21 @@
           </div>
           <div class="ctrl-box">
             <label class="ctrl-label" id="lbl-d2-morning" for="inp-d2-safari">Day 2 Jeep Safari Start</label>
-            <input type="time" id="inp-d2-safari" class="time-input" value="05:30" />
+            <input type="time" id="inp-d2-safari" class="time-input" value="05:30">
             <div class="preset-row" data-preset="d2Safari">
               <button class="mini-chip" data-val="05:15">5:15</button>
-              <button class="mini-chip" data-val="05:30">5:30</button>
+              <button class="mini-chip active" data-val="05:30">5:30</button>
               <button class="mini-chip" data-val="06:00">6:00</button>
               <button class="mini-chip" data-val="06:30">6:30</button>
             </div>
           </div>
           <div class="ctrl-box">
             <label class="ctrl-label" for="inp-d2-leave">Day 2 Check-Out / Leave Villa</label>
-            <input type="time" id="inp-d2-leave" class="time-input" value="11:00" />
+            <input type="time" id="inp-d2-leave" class="time-input" value="11:00">
             <div class="preset-row" data-preset="d2Leave">
               <button class="mini-chip" data-val="09:30">9:30</button>
               <button class="mini-chip" data-val="10:30">10:30</button>
-              <button class="mini-chip" data-val="11:00">11:00</button>
+              <button class="mini-chip active" data-val="11:00">11:00</button>
             </div>
           </div>
           <div class="ctrl-box">
@@ -527,7 +526,7 @@
             </select>
             <label class="toggle-line">
               <span>Hold check-in until 2:00 PM</span>
-              <input type="checkbox" id="chk-hold-checkin" checked />
+              <input type="checkbox" id="chk-hold-checkin" checked="">
             </label>
           </div>
         </div>
@@ -539,10 +538,302 @@
           <button class="day-pill" data-day="2">Day 2 • Fri, Dec 25</button>
         </div>
 
-        <div id="day-summary" class="summary-strip"></div>
-        <div id="schedule-container"></div>
-        <div class="tray-box" id="optional-tray"></div>
-        <div class="tray-box skipped" id="skipped-tray"></div>
+        <div id="day-summary" class="summary-strip">
+        <div class="sum-items">
+          <div class="sum-item"><strong>7</strong> stops</div>
+          <div class="sum-item"><strong>10:10 AM → 6:00 PM</strong></div>
+          <div class="sum-item">Drive <strong>~3h</strong></div>
+          <div class="sum-item" style="color:var(--must);"><strong>⚠ 1 alert</strong></div>
+        </div>
+        <div class="sum-actions">
+          <button class="btn-sm" onclick="autoSortPriority(1)">🔥 Must First</button>
+          <button class="btn-sm active" onclick="setView('cards')">Cards</button>
+          <button class="btn-sm " onclick="setView('table')">Table</button>
+          <button class="btn-sm amber" onclick="openCustomModal(1)">+ Custom</button>
+        </div></div>
+        <div id="schedule-container"><div class="timeline">
+            <div class="stop-card cat-car ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('pl_p_ammachi')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">10:10 AM</span>
+                  <span class="stop-clock-end">→ 10:45 AM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🏚️ Ammachi Kottaram</div>
+                  <div class="stop-sub">Abandoned 19th-century royal retreat</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-car">🚗 Car</span>
+                <span class="badge b-opt">◎ Optional</span>
+                
+                
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('pl_p_ammachi', this.value)">
+                    <option value="must">🔥 Must Visit</option>
+                    <option value="optional_on" selected="">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('pl_p_ammachi',-15)">−</button><span>35m</span><button onclick="adjDur('pl_p_ammachi',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('pl_p_ammachi',-1)" disabled="">↑</button>
+                    <button class="icon-btn" onclick="moveStop('pl_p_ammachi',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('pl_p_ammachi')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('pl_p_ammachi')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~5m (+30%)</div>
+            <div class="stop-card cat-car ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('d1_panchalimedu')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">10:50 AM</span>
+                  <span class="stop-clock-end">→ 11:45 AM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">⛰️ Panchalimedu View Point</div>
+                  <div class="stop-sub">En route scenic ridge</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-car">🚗 Car</span>
+                <span class="badge b-must-try">🔥 MUST TRY</span>
+                <span class="badge b-ok">👶 Easy</span>
+                <span class="badge b-info">~₹25/adult</span>
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('d1_panchalimedu', this.value)">
+                    <option value="must" selected="">🔥 Must Visit</option>
+                    <option value="optional_on">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('d1_panchalimedu',-15)">−</button><span>55m</span><button onclick="adjDur('d1_panchalimedu',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('d1_panchalimedu',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('d1_panchalimedu',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('d1_panchalimedu')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('d1_panchalimedu')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~25m (+30%)</div>
+            <div class="stop-card cat-car ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('pl_p_thangalpara')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">12:10 PM</span>
+                  <span class="stop-clock-end">→ 1:00 PM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🪨 Thangalpara</div>
+                  <div class="stop-sub">Sacred Sufi tomb beside giant spherical rock</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-car">🚗 Car</span>
+                <span class="badge b-opt">◎ Optional</span>
+                
+                
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('pl_p_thangalpara', this.value)">
+                    <option value="must">🔥 Must Visit</option>
+                    <option value="optional_on" selected="">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('pl_p_thangalpara',-15)">−</button><span>50m</span><button onclick="adjDur('pl_p_thangalpara',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('pl_p_thangalpara',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('pl_p_thangalpara',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('pl_p_thangalpara')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('pl_p_thangalpara')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~40m (+30%)</div>
+            <div class="stop-card cat-stay has-warn">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('d1_checkin')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">2:00 PM</span>
+                  <span class="stop-clock-end">→ 2:50 PM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🏨 Priyas Villa Check-In &amp; Rest</div>
+                  <div class="stop-sub">#PVV0000886 • Check-in 2:00 PM</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-stay">🏨 Stay</span>
+                <span class="badge b-must-soft">⭐ In Plan</span>
+                
+                
+                <span class="badge b-warn">⚠ Early (1:40 PM) — held until 2:00 PM check-in</span>
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('d1_checkin', this.value)">
+                    <option value="must" selected="">🔥 Must Visit</option>
+                    <option value="optional_on">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('d1_checkin',-15)">−</button><span>50m</span><button onclick="adjDur('d1_checkin',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('d1_checkin',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('d1_checkin',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('d1_checkin')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('d1_checkin')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~45m (+30%)</div>
+            <div class="stop-card cat-car ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('d1_pine')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">3:35 PM</span>
+                  <span class="stop-clock-end">→ 4:20 PM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🌲 Pine Forest Vagamon</div>
+                  <div class="stop-sub">Tall British-era pines</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-car">🚗 Car</span>
+                <span class="badge b-must-try">🔥 MUST TRY</span>
+                
+                <span class="badge b-info">~₹20/adult</span>
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('d1_pine', this.value)">
+                    <option value="must" selected="">🔥 Must Visit</option>
+                    <option value="optional_on">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('d1_pine',-15)">−</button><span>45m</span><button onclick="adjDur('d1_pine',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('d1_pine',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('d1_pine',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('d1_pine')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('d1_pine')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~10m (+30%)</div>
+            <div class="stop-card cat-car ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('d1_meadows')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">4:30 PM</span>
+                  <span class="stop-clock-end">→ 5:30 PM</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🌅 Vagamon Meadows (Golden Hour)</div>
+                  <div class="stop-sub">Rolling hills &amp; sunset mist</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-car">🚗 Car</span>
+                <span class="badge b-must-try">🔥 MUST TRY</span>
+                <span class="badge b-ok">👶 Easy</span>
+                
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('d1_meadows', this.value)">
+                    <option value="must" selected="">🔥 Must Visit</option>
+                    <option value="optional_on">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  <div class="stepper"><button onclick="adjDur('d1_meadows',-15)">−</button><span>60m</span><button onclick="adjDur('d1_meadows',15)">+</button></div>
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('d1_meadows',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('d1_meadows',1)">↓</button>
+                    <button class="icon-btn" onclick="switchDay('d1_meadows')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('d1_meadows')">🗑</button>
+                </div>
+              </div>
+            </div><div class="travel-connector">Drive ~30m (+30%)</div>
+            <div class="stop-card cat-stay ">
+              <div class="stop-top stop-clickable" onclick="openStopDetail('d1_returnvilla')">
+                <div class="stop-time-wrap">
+                  <span class="stop-clock">6:00 PM</span>
+                  <span class="stop-clock-end">Milestone</span>
+                </div>
+                <div class="stop-title-col">
+                  <div class="stop-name">🌙 Return to Priyas Villa</div>
+                  <div class="stop-sub">Night stay &amp; optional campfire</div>
+                </div>
+                <span class="tap-hint">Details ›</span>
+              </div>
+              <div class="badge-row">
+                <span class="badge b-stay">🏨 Stay</span>
+                <span class="badge b-must-soft">⭐ In Plan</span>
+                
+                
+                
+              </div>
+              
+              <div class="stop-controls">
+                <div class="ctrl-group">
+                  <select class="prio-select" onchange="setStopStatus('d1_returnvilla', this.value)">
+                    <option value="must" selected="">🔥 Must Visit</option>
+                    <option value="optional_on">◎ Optional (On)</option>
+                    <option value="optional_off">💤 Hold / Standby</option>
+                    <option value="skip">✕ Skip</option>
+                  </select>
+                  
+                </div>
+                <div class="ctrl-group">
+                  
+                    <button class="icon-btn" onclick="moveStop('d1_returnvilla',-1)">↑</button>
+                    <button class="icon-btn" onclick="moveStop('d1_returnvilla',1)" disabled="">↓</button>
+                    <button class="icon-btn" onclick="switchDay('d1_returnvilla')">⇄ D2</button>
+                  
+                  <button class="icon-btn danger" title="Remove from plan" onclick="deleteStop('d1_returnvilla')">🗑</button>
+                </div>
+              </div>
+            </div></div></div>
+        <div class="tray-box hidden" id="optional-tray"></div>
+        <div class="tray-box skipped hidden" id="skipped-tray"></div>
 
         <div class="notice">
           <strong>Tip:</strong> Add more sights, restaurants, or shops from the <strong>Places</strong>, <strong>Food</strong>, or <strong>Shop</strong> tabs. Tap any card to see must-do notes &amp; tips. Drive durations are approximate estimates; Christmas crowds may add 30–60 mins.
@@ -560,7 +851,7 @@
           </div>
         </div>
         <div class="filter-bar">
-          <input type="search" id="place-search" class="search-input" placeholder="Search place, waterfall, bridge, hill, en-route..." />
+          <input type="search" id="place-search" class="search-input" placeholder="Search place, waterfall, bridge, hill, en-route...">
           <div class="pill-scroll" id="place-filters">
             <button class="fpill active" data-f="all">All</button>
             <button class="fpill must-pill" data-f="must">🔥 Must Visit</button>
@@ -571,7 +862,703 @@
             <button class="fpill" data-f="infant">👶 Easy w/ Infant</button>
           </div>
         </div>
-        <div id="places-directory"></div>
+        <div id="places-directory"><div class="group-header gh-must"><span>🔥 MUST VISIT — Top Priority Highlights</span><span>7</span></div><div class="cards-grid">
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_meadows')">
+                <div class="dir-top">
+                  <div class="dir-name">🌅 Vagamon Meadows</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon–Elappara Rd</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D1</span>
+                </div>
+                <div class="dir-short">Iconic rolling green hills &amp; sunset mist</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_meadows')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_meadows')">🗑 Remove D1</button>
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_meadows',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_pine')">
+                <div class="dir-top">
+                  <div class="dir-name">🌲 Pine Forest Vagamon</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Vedikuzhi, Kolahalamedu</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  
+                  
+                  <span class="badge b-stay">✓ In D1</span>
+                </div>
+                <div class="dir-short">British-era tall pine slopes &amp; cool shade</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_pine')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_pine')">🗑 Remove D1</button>
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_pine',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_uluppuni')">
+                <div class="dir-top">
+                  <div class="dir-name">🚙 Uluppuni Off-Road Circuit (4x4 Jeep)</div>
+                  <span class="rating-pill">★ 4.6</span>
+                </div>
+                <div class="dir-meta">📍 Uluppuni (near Priyas Villa)</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  <span class="badge b-jeep">4x4 Jeep</span>
+                  
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Top Station sunrise, Kottamala, 5.5 km tunnel &amp; waterfall</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_uluppuni')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_uluppuni')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_uluppuni',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openPlaceDetail('p_hillgarden')">
+                <div class="dir-top">
+                  <div class="dir-name">🌺 Vagamon Hill Garden (Orchidarium)</div>
+                  <span class="rating-pill">★ 3.9</span>
+                </div>
+                <div class="dir-meta">📍 Kolahalamedu (KFDC)</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Easiest infant-friendly garden + KFDC Eco Shop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_hillgarden')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_hillgarden',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_hillgarden',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_valanjanganam')">
+                <div class="dir-top">
+                  <div class="dir-name">💧 Valanjanganam Water Falls</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 En Route • NH 183 near Kuttikkanam</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Effortless roadside 75-ft cascade &amp; hot tea stalls</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_valanjanganam')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_valanjanganam')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_valanjanganam',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_panchalimedu')">
+                <div class="dir-top">
+                  <div class="dir-name">⛰️ Panchalimedu View Point</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Kuttikkanam</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D1</span>
+                </div>
+                <div class="dir-short">Mythological ridge, paved walkways &amp; wide valley views</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_panchalimedu')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_panchalimedu')">🗑 Remove D1</button>
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_panchalimedu',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_parunthumpara')">
+                <div class="dir-top">
+                  <div class="dir-name">🦅 Parunthumpara View Point</div>
+                  <span class="rating-pill">★ 4.6</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Peermade</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST VISIT</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Dramatic "Eagle Rock" cliffs &amp; sweeping sunset winds</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_parunthumpara')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_parunthumpara')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_parunthumpara',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div></div><div class="group-header gh-opt"><span>◎ Optional — In Vagamon &amp; Off-Road Jeep</span><span>13</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_lowerpine')">
+                <div class="dir-top">
+                  <div class="dir-name">🌲 Lower Pine Forest</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Kolahalamedu</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">Quieter side of the pine valley</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_lowerpine')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_lowerpine',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_lowerpine',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_tealake')">
+                <div class="dir-top">
+                  <div class="dir-name">🚣 Vagamon Tea Lake Boating</div>
+                  <span class="rating-pill">★ 4.2</span>
+                </div>
+                <div class="dir-meta">📍 Old Market</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Calm pedal/row boating amid tea estates</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_tealake')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_tealake',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_tealake',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_glass')">
+                <div class="dir-top">
+                  <div class="dir-name">🌉 Vagamon Glass Bridge</div>
+                  <span class="rating-pill">★ 4.2</span>
+                </div>
+                <div class="dir-meta">📍 Inside Adventure Park</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">Cantilever valley glass walk (aiming ~Dec 23 reopen)</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_glass')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_glass',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_glass',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_advpark')">
+                <div class="dir-top">
+                  <div class="dir-name">🎢 Vagamon Adventure Park</div>
+                  <span class="rating-pill">★ 4.1</span>
+                </div>
+                <div class="dir-meta">📍 Vedikuzhi</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">Zipline, sky cycling &amp; giant swing</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_advpark')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_advpark',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_advpark',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_paragliding')">
+                <div class="dir-top">
+                  <div class="dir-name">🪂 FlyVagamon Paragliding</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Adventure Park Launch</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">Tandem flight over Western Ghats (~₹4,500)</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_paragliding')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_paragliding',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_paragliding',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_flower')">
+                <div class="dir-top">
+                  <div class="dir-name">✨ Vagamon Flower Garden</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Near Adventure Park</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Evening blooms, hilltop swing &amp; light show</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_flower')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_flower',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_flower',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_thangalpara')">
+                <div class="dir-top">
+                  <div class="dir-name">🪨 Thangalpara</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Kolahalamedu</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  <span class="badge b-stay">✓ In D1</span>
+                </div>
+                <div class="dir-short">Sacred Sufi tomb beside giant spherical rock</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_thangalpara')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_thangalpara')">🗑 Remove D1</button>
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_thangalpara',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_echo')">
+                <div class="dir-top">
+                  <div class="dir-name">📣 Echo Point Vagamon</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Kurisumala–Thangalpara Rd</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Free open viewpoint with natural echo</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_echo')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_echo')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_echo',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_dairy')">
+                <div class="dir-top">
+                  <div class="dir-name">🐄 Kurisumala Dairy Farm</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Kurisumala Belt</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Quiet misty pastures &amp; serene hilltop air</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_dairy')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_dairy',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_dairy',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_kurishumala')">
+                <div class="dir-top">
+                  <div class="dir-name">✝️ Kurishumala Hill</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">Steep pilgrimage climb with wide Ghats view</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_kurishumala')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_kurishumala',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_kurishumala',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_murugan')">
+                <div class="dir-top">
+                  <div class="dir-name">🦚 Murugan Hill</div>
+                  <span class="rating-pill">★ 4.3</span>
+                </div>
+                <div class="dir-meta">📍 Opposite Kurisumala</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                  
+                </div>
+                <div class="dir-short">30–45 min hike to rock-cut Murugan temple</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_murugan')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_murugan',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_murugan',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_marmala')">
+                <div class="dir-top">
+                  <div class="dir-name">🌊 Marmala Waterfalls</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Teekoy / Erattupetta</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-jeep">4x4 Jeep</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Dramatic forest waterfall (4x4 + 2 km rocky trek)</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_marmala')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_marmala',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_marmala',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_illikkal')">
+                <div class="dir-top">
+                  <div class="dir-name">🏔️ Illikkal Kallu</div>
+                  <span class="rating-pill">★ 4.6</span>
+                </div>
+                <div class="dir-meta">📍 Erattupetta Route</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-jeep">4x4 Jeep</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Cloud-wrapped peak (~₹4K jeep combo w/ Marmala)</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_illikkal')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_illikkal',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_illikkal',2)">+ D2</button>
+                </div>
+              </div>
+            </div></div><div class="group-header gh-opt"><span>🛣️ Optional — En Route (Punalur / Kanjirappally / Kuttikkanam)</span><span>9</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_punalurbridge')">
+                <div class="dir-top">
+                  <div class="dir-name">🌉 Punalur Hanging Bridge</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Punalur</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Historic 1877 suspension bridge (lit at night)</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_punalurbridge')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_punalurbridge',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_punalurbridge',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_kuriyottumala')">
+                <div class="dir-top">
+                  <div class="dir-name">🦤 Kuriyottumala View Point &amp; Farm</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Near Punalur</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Butterfly garden, ostrich/emu &amp; kids park</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_kuriyottumala')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_kuriyottumala',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_kuriyottumala',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_thattathi')">
+                <div class="dir-top">
+                  <div class="dir-name">🌲 Thattathikanam Pine Garden</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Kuttikkanam</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Flat roadside mini pine grove</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_thattathi')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_thattathi',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_thattathi',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_pattumala')">
+                <div class="dir-top">
+                  <div class="dir-name">⛪ Pattumala Velankanni Matha Church</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Peermade</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Granite Gothic church amid tea hills</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_pattumala')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_pattumala',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_pattumala',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_mottakunnu')">
+                <div class="dir-top">
+                  <div class="dir-name">🌄 Mottakunnu Hill View Point</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Kuttikkanam</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  
+                </div>
+                <div class="dir-short">Quiet misty hilltop alternative</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_mottakunnu')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_mottakunnu',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_mottakunnu',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_ammachi')">
+                <div class="dir-top">
+                  <div class="dir-name">🏚️ Ammachi Kottaram</div>
+                  <span class="rating-pill">★ 3.8</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Kuttikkanam</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  
+                  <span class="badge b-stay">✓ In D1</span>
+                </div>
+                <div class="dir-short">Abandoned 19th-century royal retreat</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_ammachi')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_ammachi')">🗑 Remove D1</button>
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_ammachi',2)">+ D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_karikadu')">
+                <div class="dir-top">
+                  <div class="dir-name">🛣️ Karikadu View Point</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Erattupetta Rd</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Hairpin-bend valley overlook</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_karikadu')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_karikadu')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_karikadu',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openPlaceDetail('p_melaruvi')">
+                <div class="dir-top">
+                  <div class="dir-name">💦 Melaruvi Waterfalls</div>
+                  <span class="rating-pill">★ 4.0</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Kanjirappally</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  <span class="badge b-ok">👶 Easy</span>
+                  <span class="badge b-stay">✓ In D2</span>
+                </div>
+                <div class="dir-short">Free quiet cascade &amp; check dam</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_melaruvi')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  <button class="btn-sm danger" onclick="removeRefFromPlan('place','p_melaruvi')">🗑 Remove D2</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_melaruvi',1)">+ D1</button>
+                  
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openPlaceDetail('p_vallyachan')">
+                <div class="dir-top">
+                  <div class="dir-name">⛪ Aruvithura Vallyachan Mala</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 En Route • Erattupetta</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-car">En Route</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Hilltop pilgrimage church</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openPlaceDetail('p_vallyachan')">ℹ️ Details</button>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;">
+                  
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_vallyachan',1)">+ D1</button>
+                  <button class="btn-sm primary" onclick="addPlaceToPlan('p_vallyachan',2)">+ D2</button>
+                </div>
+              </div>
+            </div></div></div>
       </section>
     </div>
 
@@ -585,7 +1572,7 @@
           </div>
         </div>
         <div class="filter-bar">
-          <input type="search" id="food-search" class="search-input" placeholder="Search restaurant, town, or dish (biriyani, chattichoru, veg)..." />
+          <input type="search" id="food-search" class="search-input" placeholder="Search restaurant, town, or dish (biriyani, chattichoru, veg)...">
           <div class="pill-scroll" id="food-filters">
             <button class="fpill active" data-f="all">All</button>
             <button class="fpill must-pill" data-f="must">🔥 Must Try</button>
@@ -597,7 +1584,520 @@
             <button class="fpill" data-f="cafe">Tea / Café</button>
           </div>
         </div>
-        <div id="food-directory"></div>
+        <div id="food-directory"><div class="group-header gh-must"><span>🔥 MUST TRY — Top Priority Restaurants</span><span>7</span></div><div class="cards-grid">
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openRestaurantDetail('walter')">
+                <div class="dir-top">
+                  <div class="dir-name">Walter Duncan's Fine Dining</div>
+                  <span class="rating-pill">★ 4.8</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 7:30 AM – 9:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Top ambience, hill views &amp; great for babies/elders</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('walter')">🍴 Dishes</button>
+                <button class="btn-sm active" onclick="assignRestaurant('d1_dinner','walter')">✓ D1 Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openRestaurantDetail('calicut')">
+                <div class="dir-top">
+                  <div class="dir-name">Calicut Resto Restaurant</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 7:00 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Malabar biriyani, grill &amp; easy parking</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('calicut')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_dinner','calicut')">Use: D1 Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openRestaurantDetail('greenhouse')">
+                <div class="dir-top">
+                  <div class="dir-name">Green House Restaurant</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 Reserve ahead</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  <span class="badge b-ok">Veg Friendly</span>
+                  
+                </div>
+                <div class="dir-short">Chattichoru, subtle-spice curries &amp; kids play area</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('greenhouse')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_dinner','greenhouse')">Use: D1 Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openRestaurantDetail('javees')">
+                <div class="dir-top">
+                  <div class="dir-name">Javees Cinema Restaurant</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 8:00 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Cinema-themed dining with ample parking</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('javees')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_breakfast','javees')">Use: Breakfast</button>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openRestaurantDetail('kaymas')">
+                <div class="dir-top">
+                  <div class="dir-name">Kaymas Restaurant</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 11:00 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Famous Khajanavile Porotta &amp; Dum Biriyani</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('kaymas')">🍴 Dishes</button>
+                <button class="btn-sm active" onclick="assignRestaurant('d2_dinner','kaymas')">✓ Return Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openRestaurantDetail('naira')">
+                <div class="dir-top">
+                  <div class="dir-name">Naira Restaurant</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Elappara • 🕒 10:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Best authentic Kerala lunch on Kuttikkanam Rd</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('naira')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','naira')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-must is-selected">
+              <div class="dir-body" onclick="openRestaurantDetail('aariyas')">
+                <div class="dir-top">
+                  <div class="dir-name">Aariyas Pure Veg</div>
+                  <span class="rating-pill">★ 4.3</span>
+                </div>
+                <div class="dir-meta">📍 Ayoor • 🕒 6:30 AM – 10:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST TRY</span>
+                  <span class="badge b-ok">Veg Friendly</span>
+                  
+                </div>
+                <div class="dir-short">Best early pure-veg breakfast on MC Road</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('aariyas')">🍴 Dishes</button>
+                <button class="btn-sm active" onclick="assignRestaurant('d1_breakfast','aariyas')">✓ Breakfast</button>
+              </div>
+            </div></div><div class="group-header gh-food"><span>🌅 Other Breakfast Stops</span><span>4</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('lemonleaf')">
+                <div class="dir-top">
+                  <div class="dir-name">The LemonLeaf Fine-dine</div>
+                  <span class="rating-pill">★ 4.0</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 8:00 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Clean multi-cuisine family dining</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('lemonleaf')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_breakfast','lemonleaf')">Use: Breakfast</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('saravana')">
+                <div class="dir-top">
+                  <div class="dir-name">Hotel Saravana Bhavan</div>
+                  <span class="rating-pill">★ 3.8</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 7:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  <span class="badge b-ok">Veg Friendly</span>
+                  
+                </div>
+                <div class="dir-short">Pure-veg highway stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('saravana')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_breakfast','saravana')">Use: Breakfast</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('southcafe')">
+                <div class="dir-top">
+                  <div class="dir-name">South Cafe Restaurant</div>
+                  <span class="rating-pill">★ 4.3</span>
+                </div>
+                <div class="dir-meta">📍 Piravanthur • 🕒 7:00 AM – 11:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Early-opening stop past Punalur</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('southcafe')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_breakfast','southcafe')">Use: Breakfast</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('ich')">
+                <div class="dir-top">
+                  <div class="dir-name">Indian Coffee House</div>
+                  <span class="rating-pill">★ 3.8</span>
+                </div>
+                <div class="dir-meta">📍 Kottarakkara • 🕒 7:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Classic MC Road quick travel stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('ich')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_breakfast','ich')">Use: Breakfast</button>
+              </div>
+            </div></div><div class="group-header gh-food"><span>☕ Other Mid-Way Cafés &amp; Meals</span><span>12</span></div><div class="cards-grid">
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openRestaurantDetail('kottaram')">
+                <div class="dir-top">
+                  <div class="dir-name">Kottaram Family Restaurant</div>
+                  <span class="rating-pill">★ 4.0</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 7:30 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Established highway family halt</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('kottaram')">🍴 Dishes</button>
+                <button class="btn-sm active" onclick="assignRestaurant('d1_coffee','kottaram')">✓ D1 Coffee</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('fargozi')">
+                <div class="dir-top">
+                  <div class="dir-name">Cafe Fargozi</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 12:00 PM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Modern café &amp; casual dining</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('fargozi')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','fargozi')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('ikcal')">
+                <div class="dir-top">
+                  <div class="dir-name">Ikcal Restaurant</div>
+                  <span class="rating-pill">★ 4.3</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 9:30 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Popular group dining</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('ikcal')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_coffee','ikcal')">Use: D1 Coffee</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('cocoon')">
+                <div class="dir-top">
+                  <div class="dir-name">Cafe Cocoon</div>
+                  <span class="rating-pill">★ 4.2</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 12:00 PM – 10:45 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Cozy varied-menu café</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('cocoon')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','cocoon')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('ajwaa')">
+                <div class="dir-top">
+                  <div class="dir-name">Ajwaa Resto Cafe</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Mundakayam • 🕒 4:30 AM – 12:00 AM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Open very early &amp; late night</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('ajwaa')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','ajwaa')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('keralahotel')">
+                <div class="dir-top">
+                  <div class="dir-name">Kerala Hotel &amp; Residency</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Mundakayam • 🕒 8:00 AM – 10:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Solid highway stop for Kerala meals</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('keralahotel')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_coffee','keralahotel')">Use: D1 Coffee</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('greendine')">
+                <div class="dir-top">
+                  <div class="dir-name">Green Dine Resto</div>
+                  <span class="rating-pill">★ 4.1</span>
+                </div>
+                <div class="dir-meta">📍 Mundakayam • 🕒 8:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Edakkunnam highway dining stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('greendine')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_coffee','greendine')">Use: D1 Coffee</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('elam')">
+                <div class="dir-top">
+                  <div class="dir-name">Elam Restaurant</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Kuttikkanam • 🕒 12–3 PM &amp; 7–10 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Misty-hill fine dining</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('elam')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_coffee','elam')">Use: D1 Coffee</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt is-selected">
+              <div class="dir-body" onclick="openRestaurantDetail('sabrika')">
+                <div class="dir-top">
+                  <div class="dir-name">SABRIKA Café</div>
+                  <span class="rating-pill">★ 4.8</span>
+                </div>
+                <div class="dir-meta">📍 Kuttikkanam • 🕒 9:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Cozy hillside coffee break</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('sabrika')">🍴 Dishes</button>
+                <button class="btn-sm active" onclick="assignRestaurant('d2_tea','sabrika')">✓ D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('travans')">
+                <div class="dir-top">
+                  <div class="dir-name">Travans Coffee Point</div>
+                  <span class="rating-pill">★ 4.6</span>
+                </div>
+                <div class="dir-meta">📍 Kuttikkanam • 🕒 10:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Popular highway coffee stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('travans')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','travans')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('theeyila')">
+                <div class="dir-top">
+                  <div class="dir-name">Theeyila</div>
+                  <span class="rating-pill">★ 4.2</span>
+                </div>
+                <div class="dir-meta">📍 Kuttikkanam • 🕒 7:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Well-known tea hub</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('theeyila')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','theeyila')">Use: D2 Tea</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('chayakada')">
+                <div class="dir-top">
+                  <div class="dir-name">Chaya Kada Bethel Tea</div>
+                  <span class="rating-pill">★ 4.0</span>
+                </div>
+                <div class="dir-meta">📍 Kuttikkanam • 🕒 9:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  <span class="badge b-info">☕ Café</span>
+                </div>
+                <div class="dir-short">Estate tea stall with mountain views</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('chayakada')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_tea','chayakada')">Use: D2 Tea</button>
+              </div>
+            </div></div><div class="group-header gh-food"><span>⛰️ Other Vagamon Options</span><span>1</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('chinnus')">
+                <div class="dir-top">
+                  <div class="dir-name">Chinnus Hotel</div>
+                  <span class="rating-pill">★ 4.1</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 7:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Budget Kerala meals in town</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('chinnus')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d1_dinner','chinnus')">Use: D1 Dinner</button>
+              </div>
+            </div></div><div class="group-header gh-food"><span>🌙 Other Return Dinner Stops</span><span>3</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('village')">
+                <div class="dir-top">
+                  <div class="dir-name">Village Kitchen</div>
+                  <span class="rating-pill">★ 4.4</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 11:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Homestyle Kerala dinner</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('village')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_dinner','village')">Use: Return Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('happico')">
+                <div class="dir-top">
+                  <div class="dir-name">Happico by Vazhiyorakkada</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Karettu • 🕒 11:30 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Highway family favorite approaching TVM</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('happico')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_dinner','happico')">Use: Return Dinner</button>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openRestaurantDetail('nellanadu')">
+                <div class="dir-top">
+                  <div class="dir-name">Taste of Nellanadu</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Venjaramoodu • 🕒 11:00 AM – 11:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                  
+                </div>
+                <div class="dir-short">Last dinner stop ~25–30 min from home</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openRestaurantDetail('nellanadu')">🍴 Dishes</button>
+                <button class="btn-sm primary" onclick="assignRestaurant('d2_dinner','nellanadu')">Use: Return Dinner</button>
+              </div>
+            </div></div></div>
       </section>
     </div>
 
@@ -611,7 +2111,7 @@
           </div>
         </div>
         <div class="filter-bar">
-          <input type="search" id="shop-search" class="search-input" placeholder="Search tea, spices, chocolate, honey, chips, cake..." />
+          <input type="search" id="shop-search" class="search-input" placeholder="Search tea, spices, chocolate, honey, chips, cake...">
           <div class="pill-scroll" id="shop-filters">
             <button class="fpill active" data-f="all">All</button>
             <button class="fpill must-pill" data-f="must">🔥 Must Buy</button>
@@ -620,7 +2120,447 @@
             <button class="fpill" data-f="route">Kanjirappally / Punalur</button>
           </div>
         </div>
-        <div id="shop-directory"></div>
+        <div id="shop-directory"><div class="group-header gh-must"><span>🔥 MUST BUY STOPS — Top Quality Local Picks</span><span>6</span></div><div class="cards-grid">
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('adona')">
+                <div class="dir-top">
+                  <div class="dir-name">Adona Tea And Spices</div>
+                  <span class="rating-pill">★ 4.9</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 8:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Tea tasting, dry-fruit &amp; white chocolates, spices</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('adona')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('adona',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('haira')">
+                <div class="dir-top">
+                  <div class="dir-name">Haira Tea &amp; Spices</div>
+                  <span class="rating-pill">★ 4.8</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 8:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Homemade soft chocolates, teas &amp; sweets</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('haira')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('haira',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('ecoshop')">
+                <div class="dir-top">
+                  <div class="dir-name">KFDC Eco Shop at Hill Garden</div>
+                  <span class="rating-pill">★ 3.9</span>
+                </div>
+                <div class="dir-meta">📍 Kolahalamedu • 🕒 8:00 AM – 6:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Official forest store inside Orchidarium</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('ecoshop')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('ecoshop',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('stmichaels')">
+                <div class="dir-top">
+                  <div class="dir-name">St.Michael's Spices</div>
+                  <span class="rating-pill">★ 4.9</span>
+                </div>
+                <div class="dir-meta">📍 Elappara • 🕒 9:00 AM – 8:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Fresh whole spices &amp; dry fruits</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('stmichaels')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('stmichaels',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('sherins')">
+                <div class="dir-top">
+                  <div class="dir-name">Sherin's Store</div>
+                  <span class="rating-pill">★ 4.9</span>
+                </div>
+                <div class="dir-meta">📍 36th Mile Peruvanthanam • 🕒 7:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Local pineapple, jackfruit, tapioca &amp; bananas</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('sherins')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('sherins',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-must ">
+              <div class="dir-body" onclick="openShopDetail('imperial_hj')">
+                <div class="dir-top">
+                  <div class="dir-name">Imperial Bakers (Hospital Jct)</div>
+                  <span class="rating-pill">★ 4.1</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 8:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-must-try">🔥 MUST BUY</span>
+                  
+                </div>
+                <div class="dir-short">Banana chips, halwa, fruit cake &amp; puffs</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('imperial_hj')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('imperial_hj',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div></div><div class="group-header gh-shop"><span>⛰️ Other Shops in Vagamon</span><span>4</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('anutea')">
+                <div class="dir-top">
+                  <div class="dir-name">ANU TEA &amp; SPICES</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 9:00 AM – 8:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Tea &amp; local spices</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('anutea')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('anutea',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('pulari')">
+                <div class="dir-top">
+                  <div class="dir-name">Pulari Tea &amp; Spices</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 8:00 AM – 8:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Quick tea &amp; spices stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('pulari')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('pulari',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('teaoutlet')">
+                <div class="dir-top">
+                  <div class="dir-name">vagamon Tea Outlet</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Kolahalamedu • 🕒 9:00 AM – 6:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Chocolates &amp; tea near Pine Forest</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('teaoutlet')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('teaoutlet',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('chocofac')">
+                <div class="dir-top">
+                  <div class="dir-name">Chocolate Factory Vagamon</div>
+                  <span class="rating-pill">★ 3.7</span>
+                </div>
+                <div class="dir-meta">📍 Vagamon • 🕒 8:30 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Retail chocolate store</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('chocofac')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('chocofac',1)">+ Add D1</button>
+                </div>
+              </div>
+            </div></div><div class="group-header gh-shop"><span>🌿 Other Stops — Elappara / Kuttikkanam</span><span>4</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('stmarys')">
+                <div class="dir-top">
+                  <div class="dir-name">St Mary's Spices</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Elappara • 🕒 8:00 AM – 9:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Masala tea &amp; whole spices</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('stmarys')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('stmarys',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('greeshmam')">
+                <div class="dir-top">
+                  <div class="dir-name">Greeshmam tea &amp; spices</div>
+                  <span class="rating-pill">★ 4.5</span>
+                </div>
+                <div class="dir-meta">📍 Pambanar • 🕒 Open 24 hours</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">24-hr spice shop on NH 183</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('greeshmam')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('greeshmam',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('bcafe')">
+                <div class="dir-top">
+                  <div class="dir-name">B CAFE &amp; SPICES</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Peermade • 🕒 9:00 AM – 10:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Spices + quick coffee</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('bcafe')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('bcafe',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('emmanuel')">
+                <div class="dir-top">
+                  <div class="dir-name">EMMANUEL TEA &amp; SPICES</div>
+                  <span class="rating-pill">★ 4.7</span>
+                </div>
+                <div class="dir-meta">📍 Elappara • 🕒 Check locally</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Local tea &amp; spices</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('emmanuel')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('emmanuel',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div></div><div class="group-header gh-shop"><span>🍪 Other Bakeries — Kanjirappally / Punalur</span><span>8</span></div><div class="cards-grid">
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('tass')">
+                <div class="dir-top">
+                  <div class="dir-name">TASS BAKERY</div>
+                  <span class="rating-pill">★ 4.8</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 9:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Pastries, breads &amp; ample parking</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('tass')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('tass',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('ovendays')">
+                <div class="dir-top">
+                  <div class="dir-name">OvenDays Homemade Cakes</div>
+                  <span class="rating-pill">★ 4.9</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 7:00 AM – 10:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Christmas &amp; homemade cakes</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('ovendays')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('ovendays',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('bakemyday')">
+                <div class="dir-top">
+                  <div class="dir-name">Bake My Day by Leena</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 Open 24 hours</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Homemade cakes &amp; treats</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('bakemyday')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('bakemyday',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('caketreats')">
+                <div class="dir-top">
+                  <div class="dir-name">Cake Treats</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Kanjirappally • 🕒 6:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Early-open cake shop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('caketreats')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('caketreats',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('keralachips')">
+                <div class="dir-top">
+                  <div class="dir-name">KERALA STORE &amp; CHIP'S &amp;HALWA</div>
+                  <span class="rating-pill">★ 4.3</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 Open 24 hours</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">24-hr chips &amp; halwa stop</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('keralachips')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('keralachips',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('arsu')">
+                <div class="dir-top">
+                  <div class="dir-name">Arsu Cake Studio</div>
+                  <span class="rating-pill">★ 4.8</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 9:00 AM – 10:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Top pastry studio in Punalur</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('arsu')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('arsu',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('imperial_ch')">
+                <div class="dir-top">
+                  <div class="dir-name">Imperial Bakers (Chemmanthoor)</div>
+                  <span class="rating-pill">★ 4.1</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 8:30 AM – 9:30 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Chemmanthoor bakery branch</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('imperial_ch')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('imperial_ch',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div>
+            <div class="dir-card is-opt ">
+              <div class="dir-body" onclick="openShopDetail('edesia')">
+                <div class="dir-top">
+                  <div class="dir-name">Edesia Bakers Traders</div>
+                  <span class="rating-pill">★ 5.0</span>
+                </div>
+                <div class="dir-meta">📍 Punalur • 🕒 9:00 AM – 9:00 PM</div>
+                <div class="badge-row">
+                  <span class="badge b-opt">◎ Optional</span>
+                  
+                </div>
+                <div class="dir-short">Puffs, sandwiches &amp; shakes</div>
+              </div>
+              <div class="dir-foot">
+                <button class="btn-sm" onclick="openShopDetail('edesia')">🛍️ What to Buy</button>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn-sm primary" onclick="addShopToPlan('edesia',2)">+ Add D2</button>
+                </div>
+              </div>
+            </div></div></div>
       </section>
 
       <section class="section-card">
@@ -630,7 +2570,7 @@
             <p>Tap to tick off as you shop (auto-saved on this device).</p>
           </div>
         </div>
-        <div class="check-grid" id="shop-bag"></div>
+        <div class="check-grid" id="shop-bag"><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','cardamom',this.checked)"><span>Fresh Green Cardamom (KFDC Eco Shop / St.Michael’s)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','pepper',this.checked)"><span>Black Pepper (KFDC Eco Shop / Elappara)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','tea',this.checked)"><span>Vagamon Estate Tea &amp; Masala Tea (Adona / Haira / St Mary’s)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','choco',this.checked)"><span>Homemade Dry-Fruit &amp; White Chocolates (Adona / Haira)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','honey',this.checked)"><span>Wild Forest Honey (KFDC Eco Shop)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','coffee',this.checked)"><span>Local Roasted Coffee Powder (KFDC Eco Shop)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','sandal',this.checked)"><span>Sandal Oil / Powder / Red Sandal (KFDC Eco Shop)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','orchid',this.checked)"><span>Orchid Plants or Flower Seeds (Hill Garden)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','produce',this.checked)"><span>Farm Pineapple, Jackfruit &amp; Bananas (Sherin’s Store)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','chips',this.checked)"><span>Fresh Banana Chips &amp; Halwa (Imperial Bakers / Kerala Store)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('shopBag','cake',this.checked)"><span>Christmas Cake / Pastries (Arsu / OvenDays / TASS)</span></label></div>
       </section>
     </div>
 
@@ -643,9 +2583,56 @@
             <p>One private jeep typically seats up to 7 (priced per jeep, not per head). Switching updates your timeline &amp; budget live.</p>
           </div>
         </div>
-        <div class="cards-grid" id="jeep-cards"></div>
+        <div class="cards-grid" id="jeep-cards"><div class="dir-card is-must is-selected">
+          <div class="dir-top"><span class="badge b-must-try">🔥 Best Value</span><span class="rating-pill">✓ Active</span></div>
+          <div class="dir-name" style="margin-top:4px;">Uluppuni Sunrise Off-Road Safari</div>
+          <div class="price-big">~₹2,000 <span>/ jeep (3 hrs)</span></div>
+          <div class="dir-meta">📅 Day 2, 5:30 AM</div>
+          <ul class="bullet-list" style="margin-top:6px;"><li>Direct Priyas Villa pickup</li><li>Top Station sunrise + clouds</li><li>Kottamala &amp; Kaithapathal View Points</li><li>5.5 km Granite Tunnel + Waterfall</li></ul>
+          <div class="dir-meta" style="margin-top:4px;">Seats up to 7 in 1 jeep (~₹2,000 total, not per person).</div>
+          <div class="dir-foot"><button class="btn-sm active" style="width:100%;justify-content:center;" onclick="selectJeepPkg('uluppuni_sunrise')">✓ Selected</button></div>
+        </div><div class="dir-card is-opt">
+          <div class="dir-top"><span class="badge b-jeep">🌅 Sleep-In Alt</span></div>
+          <div class="dir-name" style="margin-top:4px;">Uluppuni Sunset Off-Road Safari</div>
+          <div class="price-big">~₹2,000 <span>/ jeep (3 hrs)</span></div>
+          <div class="dir-meta">📅 Day 1, ~3:45 PM</div>
+          <ul class="bullet-list" style="margin-top:6px;"><li>Same Uluppuni off-road loop</li><li>No 5:30 AM wake-up call w/ baby!</li><li>Sets Day 2 breakfast to 8:30 AM</li></ul>
+          <div class="dir-meta" style="margin-top:4px;">Great choice if the baby sleeps late.</div>
+          <div class="dir-foot"><button class="btn-sm primary" style="width:100%;justify-content:center;" onclick="selectJeepPkg('uluppuni_sunset')">Use This Package</button></div>
+        </div><div class="dir-card is-opt">
+          <div class="dir-top"><span class="badge b-jeep">⛰️ Tougher</span></div>
+          <div class="dir-name" style="margin-top:4px;">Illikkal Kallu &amp; Marmala Falls</div>
+          <div class="price-big">~₹4,000 <span>/ jeep (4 hrs)</span></div>
+          <div class="dir-meta">📅 Day 2 morning</div>
+          <ul class="bullet-list" style="margin-top:6px;"><li>Illikkal Kallu peak</li><li>Marmala Waterfalls + 2 km hike</li></ul>
+          <div class="dir-meta" style="margin-top:4px;">Steeper &amp; longer — usually skip on 1-night infant trip.</div>
+          <div class="dir-foot"><button class="btn-sm primary" style="width:100%;justify-content:center;" onclick="selectJeepPkg('illikkal')">Use This Package</button></div>
+        </div><div class="dir-card is-opt">
+          <div class="dir-top"><span class="badge b-jeep">🚗 Relaxed</span></div>
+          <div class="dir-name" style="margin-top:4px;">No Jeep Safari (Car Only)</div>
+          <div class="price-big">₹0 <span>₹0 extra</span></div>
+          <div class="dir-meta">📅 Skips off-road</div>
+          <ul class="bullet-list" style="margin-top:6px;"><li>Paved-road sights only</li><li>Zero bumpy off-road ride</li></ul>
+          <div class="dir-meta" style="margin-top:4px;">Best if you prefer maximum comfort.</div>
+          <div class="dir-foot"><button class="btn-sm primary" style="width:100%;justify-content:center;" onclick="selectJeepPkg('none')">Use This Package</button></div>
+        </div></div>
         <h3 style="margin-top:16px;font-size:0.96rem;font-weight:800;color:var(--forest);">📞 Top-Rated Jeep Operators (Tap to Call)</h3>
-        <div class="cards-grid" style="margin-top:8px;" id="jeep-operators"></div>
+        <div class="cards-grid" style="margin-top:8px;" id="jeep-operators">
+        <div class="dir-card">
+          <div class="dir-top"><div class="dir-name">Annmariya Jeep Safari Vagamon</div><span class="rating-pill">★ 4.9</span></div>
+          <div class="dir-meta">Society Kavala, Pullikkanam–Elappara Rd</div>
+          <div class="dir-foot"><a class="btn-sm primary" href="tel:+919188675857">📞 09188675857</a></div>
+        </div>
+        <div class="dir-card">
+          <div class="dir-top"><div class="dir-name">Brothers Holidays Offroad Jeep Safari</div><span class="rating-pill">★ 4.9</span></div>
+          <div class="dir-meta">Old Market, Vagamon</div>
+          <div class="dir-foot"><a class="btn-sm primary" href="tel:+919496084203">📞 09496084203</a></div>
+        </div>
+        <div class="dir-card">
+          <div class="dir-top"><div class="dir-name">Vagamon Off Road &amp; Sightseeing Safari</div><span class="rating-pill">★ 4.9</span></div>
+          <div class="dir-meta">Pine Valley Rd, Vedikuzhi</div>
+          <div class="dir-foot"><a class="btn-sm primary" href="tel:+917306284524">📞 07306284524</a></div>
+        </div></div>
         <div class="notice jeep">
           <strong>Infant tip:</strong> Uluppuni off-road tracks are bumpy and the tunnel is dark and slippery. 1–2 adults can stay back at Priyas Villa with the baby while others take the safari. Also ask the caretaker (<a class="link-sm" href="tel:+919539690660">+91 95396 90660</a>) for villa-gate pickup and confirm fuel/ticket inclusions.
         </div>
@@ -658,9 +2645,14 @@
             <p>Reservation #PVV0000886 • Priyas Villa Vagamon by VOYE HOMES (Near Orion County, Uluppuni, Vagamon, Kerala 685503)</p>
           </div>
         </div>
-        <div class="mini-grid" id="budget-cards"></div>
+        <div class="mini-grid" id="budget-cards">
+        <div class="mini-card"><h4>Villa Balance</h4><p>₹2,360.00</p><small>Total ₹11,760 (₹9,400 paid; ₹560 GST)</small></div>
+        <div class="mini-card"><h4>Jeep Safari</h4><p>~₹2,000</p><small>Uluppuni Sunrise Off-Road Safari</small></div>
+        <div class="mini-card"><h4>Est. Tickets (5 Adults)</h4><p>~₹225</p><small>From active sights only</small></div>
+        <div class="mini-card"><h4>Pending Total (Ex. Food/Fuel)</h4><p>~₹4,585</p><small>+ meals, shopping &amp; fuel</small></div>
+      </div>
         <div class="notice">
-          <strong>Key Villa Notes:</strong> Valid govt. photo ID mandatory for all adults • Early check-in subject to availability • 100% cancellation/no-show fee on/after Dec 19, 2026 • Last ~1 km is a narrow, steep tea-estate road (drive slowly) • No working lift reported for first-floor rooms (keep infant bag light!).<br/>
+          <strong>Key Villa Notes:</strong> Valid govt. photo ID mandatory for all adults • Early check-in subject to availability • 100% cancellation/no-show fee on/after Dec 19, 2026 • Last ~1 km is a narrow, steep tea-estate road (drive slowly) • No working lift reported for first-floor rooms (keep infant bag light!).<br>
           Contacts: <a class="link-sm" href="tel:+919539690660">+91 95396 90660</a> / <a class="link-sm" href="tel:+919745430660">+91 97454 30660</a> • Support: <a class="link-sm" href="tel:+919633123888">+91 96331 23888</a>
         </div>
       </section>
@@ -672,7 +2664,7 @@
             <p>Dec 24–25 forecast: ~29°C / 17–19°C, cloudy with chance of late showers.</p>
           </div>
         </div>
-        <div class="check-grid" id="prep-checklist"></div>
+        <div class="check-grid" id="prep-checklist"><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','id',this.checked)"><span>Valid government photo IDs (mandatory for all 5 adults)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','pay',this.checked)"><span>₹2,360.00 balance payment for Priyas Villa (cash / UPI)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','cash',this.checked)"><span>Extra CASH handy (Tea Lake Boating &amp; parking stalls are cash-only!)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','jeep',this.checked)"><span>Confirm 4x4 Jeep Safari pickup time &amp; price</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','res',this.checked)"><span>Reserve table at Green House / Walter Duncan’s (Xmas rush)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','villa',this.checked)"><span>Call caretaker (+91 95396 90660) for steep road / campfire / early check-in</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','carrier',this.checked)"><span>Baby carrier / sling (Pine Forest &amp; Meadows not stroller-friendly)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','warm',this.checked)"><span>Infant warm jacket, cap, socks &amp; blanket</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','water',this.checked)"><span>Boiled water, thermos flask, baby food &amp; diapers</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','med',this.checked)"><span>Motion-sickness medicine &amp; basic first-aid kit</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','shoes',this.checked)"><span>Grippy shoes (pine needles, off-road rocks &amp; wet tunnel)</span></label><label class="check-item "><input type="checkbox" onchange="toggleCheck('checklist','fuel',this.checked)"><span>Full fuel tank before leaving Kanjirappally or Mundakayam</span></label></div>
       </section>
     </div>
   </main>
@@ -701,14 +2693,14 @@
     <div class="modal">
       <div class="sheet-handle"></div>
       <div class="modal-head"><h3>+ Add Custom Stop</h3><button class="icon-btn" onclick="closeModal('custom-modal')">✕</button></div>
-      <div class="form-row"><label>Place / Stop Name *</label><input type="text" id="cust-name" placeholder="e.g., Tea Break or Photo Stop" /></div>
+      <div class="form-row"><label>Place / Stop Name *</label><input type="text" id="cust-name" placeholder="e.g., Tea Break or Photo Stop"></div>
       <div class="form-2">
         <div class="form-row"><label>Day</label><select id="cust-day"><option value="1">Day 1 (Dec 24)</option><option value="2">Day 2 (Dec 25)</option></select></div>
         <div class="form-row"><label>Category</label><select id="cust-cat"><option value="car">🚗 Sightseeing</option><option value="food">🍽️ Food / Tea</option><option value="shop">🛍️ Shopping</option><option value="jeep">🚙 Jeep / Adventure</option></select></div>
       </div>
       <div class="form-2">
-        <div class="form-row"><label>Drive from prev (min)</label><input type="number" id="cust-travel" value="20" min="0" max="300" /></div>
-        <div class="form-row"><label>Stay duration (min)</label><input type="number" id="cust-dur" value="40" min="5" max="360" /></div>
+        <div class="form-row"><label>Drive from prev (min)</label><input type="number" id="cust-travel" value="20" min="0" max="300"></div>
+        <div class="form-row"><label>Stay duration (min)</label><input type="number" id="cust-dur" value="40" min="5" max="360"></div>
       </div>
       <div class="form-row"><label>Priority</label><select id="cust-status"><option value="must">🔥 Must Visit (Included)</option><option value="optional_on">◎ Optional (Included)</option><option value="optional_off">💤 Hold / Standby</option></select></div>
       <div class="form-row"><label>Important notes / items to do</label><textarea id="cust-note" rows="2" placeholder="What not to miss..."></textarea></div>
@@ -725,7 +2717,7 @@
       <div class="sheet-handle"></div>
       <div class="modal-head"><h3>📲 Share Family Plan</h3><button class="icon-btn" onclick="closeModal('share-modal')">✕</button></div>
       <p style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;">Ready to paste into your WhatsApp group:</p>
-      <textarea id="share-text" rows="13" readonly style="width:100%;font-family:inherit;font-size:0.77rem;padding:10px;border:1px solid var(--border);border-radius:10px;background:#f9fbf9;"></textarea>
+      <textarea id="share-text" rows="13" readonly="" style="width:100%;font-family:inherit;font-size:0.77rem;padding:10px;border:1px solid var(--border);border-radius:10px;background:#f9fbf9;"></textarea>
       <div class="modal-actions">
         <button class="btn-sm" onclick="closeModal('share-modal')">Close</button>
         <button class="btn-sm primary" onclick="copyShareText()">📋 Copy Text</button>
@@ -742,7 +2734,7 @@
 
       <div class="save-option-card">
         <h4>1. Quick Save to This Browser</h4>
-        <p id="save-modal-status">Last saved: just now</p>
+        <p id="save-modal-status">Last saved in browser at 20:32</p>
         <button class="btn-sm primary" style="width:100%;justify-content:center;padding:9px;" onclick="manualSaveNow()">✓ Save Changes Now</button>
       </div>
 
@@ -758,7 +2750,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button class="btn-sm" style="flex:1;justify-content:center;padding:8px;" onclick="exportBackupJson()">📤 Export JSON</button>
           <button class="btn-sm" style="flex:1;justify-content:center;padding:8px;" onclick="document.getElementById('inp-import-json').click()">📥 Load JSON</button>
-          <input type="file" id="inp-import-json" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)" />
+          <input type="file" id="inp-import-json" accept=".json,application/json" class="hidden" onchange="importBackupJson(event)">
         </div>
       </div>
     </div>
@@ -780,7 +2772,7 @@
   <div id="toast" class="toast hidden"></div>
 
   <!-- Embedded Saved State (Auto-populated when downloading saved HTML) -->
-  <script id="saved-trip-state" type="application/json">{}</script>
+  <script id="saved-trip-state" type="application/json">{"savedAt":1797778952590,"activeTab":"planner","activeDay":1,"viewMode":"cards","d1Depart":"09:45","d2Safari":"05:30","d2Leave":"11:00","bufferPct":30,"holdCheckin":true,"jeepPkg":"uluppuni_sunrise","selectedMeals":{"d1_breakfast":"aariyas","d1_coffee":"kottaram","d1_lunch":"calicut","d1_dinner":"walter","d2_lunch":"greenhouse","d2_tea":"sabrika","d2_dinner":"kaymas"},"stops":[{"id":"d1_checkin","day":1,"order":5,"loc":"villa","category":"stay","icon":"🏨","name":"Priyas Villa Check-In & Rest","sub":"#PVV0000886 • Check-in 2:00 PM","durationMin":50,"defaultTravelMin":20,"status":"must","fixedKind":"checkin","refType":"stay"},{"id":"d1_pine","day":1,"order":6,"loc":"pine","category":"car","icon":"🌲","name":"Pine Forest Vagamon","sub":"Tall British-era pines","durationMin":45,"defaultTravelMin":33,"status":"must","refType":"place","refId":"p_pine"},{"id":"d1_meadows","day":1,"order":7,"loc":"meadows","category":"car","icon":"🌅","name":"Vagamon Meadows (Golden Hour)","sub":"Rolling hills & sunset mist","durationMin":60,"defaultTravelMin":8,"status":"must","refType":"place","refId":"p_meadows"},{"id":"d1_returnvilla","day":1,"order":10,"loc":"villa","category":"stay","icon":"🌙","name":"Return to Priyas Villa","sub":"Night stay & optional campfire","durationMin":0,"defaultTravelMin":22,"status":"must","refType":"stay"},{"id":"d1_panchalimedu","day":1,"order":3,"loc":"kuttikkanam","category":"car","icon":"⛰️","name":"Panchalimedu View Point","sub":"En route scenic ridge","durationMin":55,"defaultTravelMin":70,"status":"must","refType":"place","refId":"p_panchalimedu"},{"id":"d2_jeep","day":2,"order":1,"loc":"villa","category":"jeep","icon":"🚙","name":"4x4 Uluppuni Off-Road Jeep Safari","sub":"Top Station, Kottamala, Tunnel & Falls","durationMin":180,"defaultTravelMin":0,"status":"must","part":"morning","refType":"place","refId":"p_uluppuni"},{"id":"d2_breakfast","day":2,"order":2,"loc":"villa","category":"food","icon":"🍳","name":"Complimentary Breakfast (CP)","sub":"Priyas Villa (included)","durationMin":55,"defaultTravelMin":0,"status":"must","part":"morning","refType":"stay"},{"id":"d2_checkout","day":2,"order":3,"loc":"villa","category":"stay","icon":"🧳","name":"Packing & Check-Out","sub":"Official check-out: 11:00 AM","durationMin":0,"defaultTravelMin":0,"status":"must","part":"post_anchor","refType":"stay"},{"id":"d2_valanjanganam","day":2,"order":6,"loc":"kuttikkanam","category":"car","icon":"💧","name":"Valanjanganam Water Falls","sub":"Easy roadside waterfall + tea","durationMin":20,"defaultTravelMin":15,"status":"must","refType":"place","refId":"p_valanjanganam"},{"id":"d2_home","day":2,"order":14,"loc":"tvm","category":"car","icon":"🏡","name":"Arrive Kudappanakunnu, TVM","sub":"Trip complete!","durationMin":0,"defaultTravelMin":96,"status":"must"},{"id":"d2_tealake","day":2,"order":11,"loc":"lake","category":"car","icon":"🚣","name":"Vagamon Tea Lake Boating","sub":"Cash only! No UPI","durationMin":45,"defaultTravelMin":15,"status":"optional_off","refType":"place","refId":"p_tealake"},{"id":"d2_glass","day":2,"order":12,"loc":"park","category":"car","icon":"🌉","name":"Vagamon Glass Bridge","sub":"Recheck reopen status locally","durationMin":45,"defaultTravelMin":3,"status":"optional_off","refType":"place","refId":"p_glass"},{"id":"d2_parunthumpara","day":2,"order":7,"loc":"parunthumpara","category":"car","icon":"🦅","name":"Parunthumpara View Point","sub":"Sunset detour (+~1 hr)","durationMin":45,"defaultTravelMin":30,"status":"must","refType":"place","refId":"p_parunthumpara"},{"id":"d2_sherins","day":2,"order":15,"loc":"mundakayam","category":"shop","icon":"🍍","name":"Shop: Sherin's Store","sub":"Farm produce (Peruvanthanam)","durationMin":20,"defaultTravelMin":25,"status":"optional_off","refType":"shop","refId":"sherins"},{"id":"d2_chips","day":2,"order":16,"loc":"punalur","category":"shop","icon":"🍌","name":"Shop: Imperial Bakers (Chips & Halwa)","sub":"NH 744 Punalur takeaway","durationMin":15,"defaultTravelMin":120,"status":"optional_off","refType":"shop","refId":"imperial_hj"},{"id":"pl_p_thangalpara","day":1,"order":4,"loc":"thangalpara","category":"car","icon":"🪨","name":"Thangalpara","sub":"Sacred Sufi tomb beside giant spherical rock","durationMin":50,"defaultTravelMin":20,"status":"optional_on","refType":"place","refId":"p_thangalpara","custom":true},{"id":"pl_p_echo","day":2,"order":5,"loc":"thangalpara","category":"car","icon":"📣","name":"Echo Point Vagamon","sub":"Free open viewpoint with natural echo","durationMin":25,"defaultTravelMin":20,"status":"optional_on","refType":"place","refId":"p_echo","custom":true},{"id":"pl_p_ammachi","day":1,"order":2,"loc":"kuttikkanam","category":"car","icon":"🏚️","name":"Ammachi Kottaram","sub":"Abandoned 19th-century royal retreat","durationMin":35,"defaultTravelMin":20,"status":"optional_on","refType":"place","refId":"p_ammachi","custom":true},{"id":"pl_p_melaruvi","day":2,"order":8,"loc":"kanjirappally","category":"car","icon":"💦","name":"Melaruvi Waterfalls","sub":"Free quiet cascade & check dam","durationMin":30,"defaultTravelMin":20,"status":"optional_on","refType":"place","refId":"p_melaruvi","custom":true},{"id":"pl_p_karikadu","day":2,"order":4,"loc":"town","category":"car","icon":"🛣️","name":"Karikadu View Point","sub":"Hairpin-bend valley overlook","durationMin":20,"defaultTravelMin":20,"status":"optional_on","refType":"place","refId":"p_karikadu","custom":true}],"checklist":{},"shopBag":{},"placeFilter":"all","placeSearch":"","foodFilter":"all","foodSearch":"","shopFilter":"all","shopSearch":""}</script>
 
   <script>
     // =========================================================================
@@ -2092,5 +4084,5 @@
 
     renderAll();
   </script>
-</body>
-</html>
+
+</body></html>
